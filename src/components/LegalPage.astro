@@ -2,10 +2,10 @@
 import '@fontsource-variable/archivo';
 import '@fontsource-variable/syne';
 import '../styles/global.css';
-import { ArrowUpRight, MoveLeft } from '@lucide/astro';
+import { MoveLeft } from '@lucide/astro';
 import { LEGAL_PAGES, LEGAL_UPDATED } from '../lib/legal';
 import { absoluteSiteUrl, type SiteView } from '../lib/site';
-import SeliniLogo from './SeliniLogo.astro';
+import SiteHeader from './SiteHeader.astro';
 import SiteFooter from './SiteFooter.astro';
 
 interface Props {
@@ -24,12 +24,8 @@ interface Props {
 }
 
 const { view, path, title, titleHtml, description, lead, toc } = Astro.props;
-const { cms, SHOP, SITE_NAME } = view;
-const { header, logo } = cms.site;
+const { cms, SITE_NAME } = view;
 const canonicalUrl = absoluteSiteUrl(Astro.request, path, cms);
-// Header links of the landing page are anchors (#preise); from here they lead back to it.
-const navLinks = header.links.map((link) => ({ ...link, href: link.href.startsWith('#') ? `/${link.href}` : link.href }));
-const headerLinkColors = ['hover:text-yellow', 'hover:text-cyan', 'hover:text-pink'];
 ---
 
 <!doctype html>
@@ -56,23 +52,7 @@ const headerLinkColors = ['hover:text-yellow', 'hover:text-cyan', 'hover:text-pi
     <a class="skip-link" href="#main-content">{cms.site.skipLink}</a>
     <div class="rainbow-line fixed inset-x-0 top-0 z-[70] h-1"></div>
 
-    <header class="legal-chrome border-b border-white/15 bg-ink">
-      <nav class="container-shell flex items-center justify-between py-5" aria-label={header.ariaLabel}>
-        <div class="flex items-center gap-3 sm:gap-4">
-          <a href="/" class="font-display text-lg font-extrabold tracking-[-.06em] sm:text-2xl">{logo.first}<span class="text-yellow">/</span><span class="hidden min-[390px]:inline">{logo.second}</span><span class="min-[390px]:hidden">{logo.secondShort}</span></a>
-          <span class="h-7 w-px bg-white/25" aria-hidden="true"></span>
-          <SeliniLogo href={SHOP.home} height={34} prefix="by" class="[&>span]:hidden sm:[&>span]:inline [&>img]:h-[26px] [&>img]:w-auto sm:[&>img]:h-[34px] hover:opacity-80" />
-        </div>
-        <div class="hidden items-center gap-8 text-sm font-semibold lg:flex">
-          {navLinks.map((link, i) => (
-            <a href={link.href} class={headerLinkColors[i % headerLinkColors.length]}>{link.label}</a>
-          ))}
-        </div>
-        <a href={SHOP.meterware} rel="noopener" class="btn h-11 min-h-11 rounded-none border-0 bg-yellow px-5 text-sm font-bold text-ink shadow-none hover:bg-white">
-          <span class="hidden sm:inline">{header.ctaPrefix} </span>{header.ctaLabel} <ArrowUpRight size={17} stroke-width={2.5} />
-        </a>
-      </nav>
-    </header>
+    <SiteHeader view={view} path={path} class="legal-chrome" />
 
     <main id="main-content" tabindex="-1">
       <section class="legal-hero border-b border-white/20 bg-ink pb-0 pt-12 sm:pt-20">
@@ -92,7 +72,7 @@ const headerLinkColors = ['hover:text-yellow', 'hover:text-cyan', 'hover:text-pi
       </section>
 
       <section class="legal-body bg-paper py-14 text-ink sm:py-20">
-        <div class="container-shell grid gap-12 lg:grid-cols-[minmax(0,17rem)_minmax(0,1fr)] lg:gap-16 xl:gap-24">
+        <div class="container-shell grid grid-cols-[minmax(0,1fr)] gap-12 lg:grid-cols-[minmax(0,17rem)_minmax(0,1fr)] lg:gap-16 xl:gap-24">
           <aside class="legal-chrome">
             <nav class="legal-toc" aria-label="Inhalt dieser Seite">
               <p class="legal-toc-title">Inhalt</p>

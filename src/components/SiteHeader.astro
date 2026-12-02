@@ -1,0 +1,37 @@
+---
+import { ArrowUpRight } from '@lucide/astro';
+import type { SiteView } from '../lib/site';
+import SeliniLogo from './SeliniLogo.astro';
+
+interface Props {
+  view: SiteView;
+  /** Route of the current page; its nav link gets aria-current. */
+  path: string;
+  class?: string;
+}
+
+const { view, path, class: className } = Astro.props;
+const { cms, SHOP } = view;
+const { header, logo } = cms.site;
+// Anchors (#preise) belong to the landing page; from a sub page they lead back to it.
+const navLinks = header.navLinks.map((link) => ({ ...link, href: link.href.startsWith('#') ? `/${link.href}` : link.href }));
+const headerLinkColors = ['hover:text-yellow', 'hover:text-cyan', 'hover:text-pink'];
+---
+
+<header class:list={['border-b border-white/15 bg-ink', className]}>
+  <nav class="container-shell flex items-center justify-between gap-4 py-5" aria-label={header.ariaLabel}>
+    <div class="flex items-center gap-3 sm:gap-4">
+      <a href="/" class="font-display text-lg font-extrabold tracking-[-.06em] sm:text-2xl">{logo.first}<span class="text-yellow">/</span><span class="hidden min-[440px]:inline">{logo.second}</span><span class="min-[440px]:hidden">{logo.secondShort}</span></a>
+      <span class="h-7 w-px bg-white/25" aria-hidden="true"></span>
+      <SeliniLogo href={SHOP.home} height={34} prefix="by" class="[&>span]:hidden sm:[&>span]:inline [&>img]:h-[26px] [&>img]:w-auto sm:[&>img]:h-[34px] hover:opacity-80" />
+    </div>
+    <div class="hidden items-center gap-6 text-sm font-semibold xl:flex 2xl:gap-8">
+      {navLinks.map((link, i) => (
+        <a href={link.href} aria-current={link.href === path ? 'page' : undefined} class:list={[headerLinkColors[i % headerLinkColors.length], 'aria-[current=page]:text-yellow aria-[current=page]:underline aria-[current=page]:decoration-2 aria-[current=page]:underline-offset-8']}>{link.label}</a>
+      ))}
+    </div>
+    <a href={SHOP.meterware} rel="noopener" class="btn h-11 min-h-11 shrink-0 rounded-none border-0 bg-yellow px-5 text-sm font-bold text-ink shadow-none hover:bg-white">
+      <span class="hidden sm:inline">{header.ctaPrefix} </span>{header.ctaLabel} <ArrowUpRight size={17} stroke-width={2.5} />
+    </a>
+  </nav>
+</header>

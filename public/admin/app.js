@@ -903,7 +903,7 @@ async function renderSite(site) {
 
   const main = h('main.main', {}, statusBar(site, st));
   const openLive = (p) => [
-    h('a.btn', { href: '/admin/preview', target: '_blank', rel: 'noopener' }, 'Entwurf ansehen ↗'),
+    h('a.btn', { href: p && p !== '/' ? '/admin/preview?path=' + encodeURIComponent(p) : '/admin/preview', target: '_blank', rel: 'noopener' }, 'Entwurf ansehen ↗'),
     ...(site.liveUrl && p ? [h('a.btn', { href: site.liveUrl + p, target: '_blank', rel: 'noopener noreferrer' }, 'Live ansehen ↗')] : []),
   ];
 

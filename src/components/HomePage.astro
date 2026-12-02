@@ -5,6 +5,9 @@ import '../styles/global.css';
 import { ArrowUpRight, Boxes, Factory, FileCheck, FileImage, Flame, Hand, MapPin, MoveRight, Palette, Ruler, Shirt, Store, Thermometer, Timer, Upload, Users, WashingMachine } from '@lucide/astro';
 import { absoluteSiteUrl, buildSeoDescription, buildSeoTitle, type SiteView } from '../lib/site';
 import { fill } from '../lib/cms';
+import { guideLinks } from '../lib/guides';
+import { businessNode } from '../lib/schema';
+import { pageTokens } from '../lib/tokens';
 import SeliniLogo from './SeliniLogo.astro';
 import SocialIcon from './SocialIcon.astro';
 import SiteFooter from './SiteFooter.astro';
@@ -29,27 +32,17 @@ const formatDimension = new Intl.NumberFormat('de-DE', { maximumFractionDigits: 
 const formatPrice = new Intl.NumberFormat('de-DE', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
 const basePriceLabel = formatPrice.format(settings.basePricePerMeter);
-const rollWidthLabel = formatDimension.format(settings.rollWidthCm);
 const lowestTier = settings.tiers[settings.tiers.length - 1];
 const lowestTierLabel = formatPrice.format(lowestTier.pricePerMeter);
 const pageTitle = buildSeoTitle(cms, basePriceLabel);
 const pageDescription = buildSeoDescription(cms, basePriceLabel, lowestTierLabel);
 const priceStand = fill(page.common.priceStand, { priceUpdated: settings.priceUpdatedLabel });
 
-/** Values that cms.json templates may use as `{token}`; all of them are computed from the price settings. */
-const tokens = {
-  price: basePriceLabel,
-  rollWidth: rollWidthLabel,
-  lowestTierPrice: lowestTierLabel,
-  priceStand,
-  priceUpdated: settings.priceUpdatedLabel,
-  delivery: settings.deliveryLabel,
-  years: settings.experienceYears,
-  location: settings.locationLabel,
-  dpi: settings.recommendedDpi,
-  rollArea: formatPrice.format(settings.rollWidthCm / 100),
-};
-const t = (template: string) => fill(template, tokens);
+/** Values that cms.json templates may use as `{token}` (src/lib/tokens.ts, shared with the sub pages). */
+const { t } = pageTokens(view);
+const guides = guideLinks(cms);
+const deepLinkClass = 'inline-flex items-center gap-2 border-b-2 pb-1 font-bold hover:border-pink hover:text-pink';
+const verification = cms.site.verification;
 
 const icons = { Boxes, Factory, FileCheck, FileImage, Flame, Hand, Palette, Ruler, Shirt, Store, Thermometer, Timer, Upload, Users };
 const iconFor = (name: string) => icons[name as keyof typeof icons] ?? Shirt;
@@ -103,26 +96,7 @@ const productId = `${canonicalUrl}#product`;
 const jsonLd = JSON.stringify({
   '@context': 'https://schema.org',
   '@graph': [
-    {
-      '@type': 'LocalBusiness',
-      '@id': businessId,
-      name: COMPANY.brand,
-      legalName: COMPANY.legalName,
-      url: SHOP.home,
-      logo: absoluteSiteUrl(Astro.request, '/brand/selini-shirt-logo-black.png', cms),
-      image: socialImageUrl,
-      telephone: COMPANY.phoneE164,
-      email: COMPANY.email,
-      address: {
-        '@type': 'PostalAddress',
-        streetAddress: COMPANY.street,
-        postalCode: COMPANY.postalCode,
-        addressLocality: COMPANY.city,
-        addressCountry: 'DE',
-      },
-      areaServed: page.structuredData.areaServed,
-      sameAs: [...COMPANY.social.map((link) => link.href), COMPANY.googleRatingUrl],
-    },
+    businessNode(view, Astro.request),
     {
       '@type': 'WebSite',
       '@id': `${canonicalUrl}#website`,
@@ -141,6 +115,8 @@ const jsonLd = JSON.stringify({
       isPartOf: { '@id': `${canonicalUrl}#website` },
       about: { '@id': productId },
       primaryImageOfPage: socialImageUrl,
+      dateModified: cms.site.lastmod,
+      breadcrumb: { '@id': `${canonicalUrl}#breadcrumb` },
     },
     {
       '@type': 'Product',
@@ -158,10 +134,19 @@ const jsonLd = JSON.stringify({
         availability: 'https://schema.org/InStock',
         itemCondition: 'https://schema.org/NewCondition',
         seller: { '@id': businessId },
+        // Staffelpreise: one unit price per metre for each quantity tier.
+        priceSpecification: settings.tiers.map((tier) => ({
+          '@type': 'UnitPriceSpecification',
+          price: tier.pricePerMeter.toFixed(2),
+          priceCurrency: 'EUR',
+          referenceQuantity: { '@type': 'QuantitativeValue', value: 1, unitCode: 'MTR' },
+          eligibleQuantity: { '@type': 'QuantitativeValue', minValue: tier.quantity, unitCode: 'MTR' },
+        })),
       },
     },
     {
       '@type': 'BreadcrumbList',
+      '@id': `${canonicalUrl}#breadcrumb`,
       itemListElement: [
         { '@type': 'ListItem', position: 1, name: COMPANY.brand, item: SHOP.home },
         { '@type': 'ListItem', position: 2, name: page.structuredData.breadcrumbServiceName, item: SHOP.dtfService },
@@ -188,6 +173,10 @@ const jsonLd = JSON.stringify({
     <meta name="description" content={pageDescription} />
     <meta name="robots" content={preview ? 'noindex,nofollow' : 'index,follow,max-image-preview:large'} />
     <meta name="theme-color" content="#090a0c" />
+    <meta name="geo.region" content="DE-BE" />
+    <meta name="geo.placename" content={`${COMPANY.city}-${COMPANY.district}`} />
+    {verification.google && <meta name="google-site-verification" content={verification.google} />}
+    {verification.bing && <meta name="msvalidate.01" content={verification.bing} />}
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="de_DE" />
     <meta property="og:site_name" content={SITE_NAME} />
@@ -232,12 +221,12 @@ const jsonLd = JSON.stringify({
     <header class="absolute inset-x-0 top-9 z-50">
       <nav class="container-shell flex items-center justify-between py-5" aria-label={header.ariaLabel}>
         <div class="flex items-center gap-3 sm:gap-4">
-          <a href="#top" class="font-display text-lg font-extrabold tracking-[-.06em] sm:text-2xl">{logo.first}<span class="text-yellow">/</span><span class="hidden min-[390px]:inline">{logo.second}</span><span class="min-[390px]:hidden">{logo.secondShort}</span></a>
+          <a href="#top" class="font-display text-lg font-extrabold tracking-[-.06em] sm:text-2xl">{logo.first}<span class="text-yellow">/</span><span class="hidden min-[440px]:inline">{logo.second}</span><span class="min-[440px]:hidden">{logo.secondShort}</span></a>
           <span class="h-7 w-px bg-white/25" aria-hidden="true"></span>
           <SeliniLogo href={SHOP.home} height={34} prefix="by" class="[&>span]:hidden sm:[&>span]:inline [&>img]:h-[26px] [&>img]:w-auto sm:[&>img]:h-[34px] hover:opacity-80" />
         </div>
-        <div class="hidden items-center gap-8 text-sm font-semibold lg:flex">
-          {header.links.map((link, i) => (
+        <div class="hidden items-center gap-6 text-sm font-semibold xl:flex 2xl:gap-8">
+          {header.navLinks.map((link, i) => (
             <a href={link.href} class={headerLinkColors[i % headerLinkColors.length]}>{link.label}</a>
           ))}
         </div>
@@ -410,6 +399,7 @@ const jsonLd = JSON.stringify({
               <div class="mt-9 flex flex-wrap gap-x-8 gap-y-3 text-sm font-bold">
                 <a href={SHOP.dtfService} rel="noopener" class="inline-flex items-center gap-2 border-b-2 border-ink pb-1 hover:border-pink hover:text-pink">{page.production.serviceLinkLabel} <ArrowUpRight size={16} /></a>
                 <a href={SHOP.about} rel="noopener" class="inline-flex items-center gap-2 border-b-2 border-ink pb-1 hover:border-pink hover:text-pink">{page.production.aboutLinkLabel} <ArrowUpRight size={16} /></a>
+                <a href="/dtf-druck-berlin" class="inline-flex items-center gap-2 border-b-2 border-ink pb-1 hover:border-pink hover:text-pink">{page.deepLinks.production} <MoveRight size={16} /></a>
               </div>
             </div>
 
@@ -460,6 +450,7 @@ const jsonLd = JSON.stringify({
               <div class="mt-6 flex flex-wrap gap-x-6 gap-y-3 text-sm font-bold">
                 <a href={SHOP.dtfGuide} rel="noopener" class="inline-flex items-center gap-2 border-b-2 border-ink pb-1 hover:border-pink hover:text-pink">{page.pressing.guideLinkLabel} <ArrowUpRight size={16} /></a>
                 <a href={SHOP.dtfDurability} rel="noopener" class="inline-flex items-center gap-2 border-b-2 border-ink pb-1 hover:border-pink hover:text-pink">{page.pressing.durabilityLinkLabel} <ArrowUpRight size={16} /></a>
+                <a href="/dtf-transfer-pressen" class="inline-flex items-center gap-2 border-b-2 border-ink pb-1 hover:border-pink hover:text-pink">{page.deepLinks.pressing} <MoveRight size={16} /></a>
               </div>
             </article>
           </div>
@@ -473,7 +464,10 @@ const jsonLd = JSON.stringify({
               <p class="font-bold">{page.files.eyebrow}</p>
               <h2 class="font-display mt-5 text-5xl font-extrabold leading-[.93] tracking-[-.06em] sm:text-7xl">{page.files.title}</h2>
               <p class="mt-6 max-w-lg text-lg leading-relaxed text-black/65">{t(page.files.intro)}</p>
-              <a href={SHOP.templates} rel="noopener" class="mt-6 inline-flex items-center gap-2 border-b-2 border-ink pb-1 font-bold hover:border-pink hover:text-pink">{page.files.templatesLinkLabel} <ArrowUpRight size={18} /></a>
+              <div class="mt-6 flex flex-col items-start gap-3">
+                <a href="/dtf-druckdaten" class={`${deepLinkClass} border-ink`}>{page.deepLinks.files} <MoveRight size={18} /></a>
+                <a href={SHOP.templates} rel="noopener" class={`${deepLinkClass} border-ink`}>{page.files.templatesLinkLabel} <ArrowUpRight size={18} /></a>
+              </div>
               <figure class="mt-9 overflow-hidden border-2 border-ink bg-paper">
                 <img src={page.files.image.src} width={page.files.image.width} height={page.files.image.height} loading="lazy" decoding="async" alt={page.files.image.alt} class="aspect-[4/3] w-full object-cover" />
                 <figcaption class="flex justify-between gap-4 border-t-2 border-ink px-4 py-3 text-xs font-bold"><span>{page.files.captionLeft}</span><span>{page.files.captionRight}</span></figcaption>
@@ -499,7 +493,10 @@ const jsonLd = JSON.stringify({
               <p class="font-bold">{page.comparison.eyebrow}</p>
               <h2 class="font-display mt-5 text-5xl font-extrabold leading-[.94] tracking-[-.06em] sm:text-7xl">{page.comparison.title}</h2>
             </div>
-            <p class="max-w-xl text-lg leading-relaxed text-black/65">{page.comparison.intro}</p>
+            <div>
+              <p class="max-w-xl text-lg leading-relaxed text-black/65">{page.comparison.intro}</p>
+              <a href="/dtf-vs-siebdruck" class={`mt-5 ${deepLinkClass} border-ink`}>{page.deepLinks.comparison} <MoveRight size={18} /></a>
+            </div>
           </div>
           <div class="reveal mt-12 overflow-x-auto border-2 border-ink bg-paper">
             <table class="compare-table w-full min-w-[720px] border-collapse text-left text-sm">
@@ -552,6 +549,29 @@ const jsonLd = JSON.stringify({
               </article>
             ))}
           </div>
+        </div>
+      </section>
+
+      <section id="ratgeber" class="bg-paper py-20 text-ink sm:py-28" aria-labelledby="ratgeber-title">
+        <div class="container-shell">
+          <div class="reveal grid gap-8 lg:grid-cols-[1fr_.8fr] lg:items-end">
+            <div>
+              <p class="font-bold">{page.guides.eyebrow}</p>
+              <h2 id="ratgeber-title" class="font-display mt-5 text-5xl font-extrabold leading-[.94] tracking-[-.06em] sm:text-7xl">{page.guides.title}</h2>
+            </div>
+            <p class="max-w-xl text-lg leading-relaxed text-black/65">{t(page.guides.intro)}</p>
+          </div>
+          <ul class="reveal mt-12 grid gap-4 md:grid-cols-2 xl:grid-cols-4">
+            {guides.map((guide, i) => (
+              <li>
+                <a href={guide.path} class:list={["group flex h-full flex-col border-2 border-ink p-7 transition-shadow hover:shadow-[8px_8px_0_#ff2b91]", i === 0 ? 'bg-ink text-white' : 'bg-paper']}>
+                  <span class="font-display text-2xl font-bold leading-tight">{t(guide.title)}</span>
+                  <span class:list={["mt-4 flex-1 text-sm leading-relaxed", i === 0 ? 'text-white/70' : 'text-black/65']}>{t(guide.teaser)}</span>
+                  <span class="mt-6 inline-flex items-center gap-2 text-sm font-bold group-hover:text-pink">{page.guides.linkLabel} <MoveRight size={16} aria-hidden="true" /></span>
+                </a>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 

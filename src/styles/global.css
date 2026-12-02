@@ -6,6 +6,9 @@
             yellow → ink → pink) separated by hairline or 2 px rules,
             never by shadows or rounded cards. Content sits in a
             1440 px shell with 16 px gutters (container-shell).
+            Guide pages (Berlin, Pressen, Druckdaten, Vergleich) are
+            the same poster cut shorter: ink head with outlined H1,
+            paper reading sheet, ink FAQ, yellow tiles, pink CTA.
   theme     Dark neon print shop: ink background, screen-print
             registration colours, hard edges, zero border radius.
             The fixed rainbow line at the top and the gradient scroll
@@ -377,6 +380,91 @@ details[open] .faq-plus { transform: rotate(45deg); }
 .legal-table tbody tr + tr { border-top: 1px solid rgb(9 10 12 / .22); }
 .legal-table td + td, .legal-table th + th { border-left: 1px solid rgb(9 10 12 / .22); }
 .legal-table code { font-size: .9em; font-weight: 600; }
+
+/*
+  Guide pages (/dtf-druck-berlin, /dtf-transfer-pressen, /dtf-druckdaten, /dtf-vs-siebdruck)
+  Same poster, longer read: ink head with the outlined headline sized to the longest line
+  (--fit = glyphs per line), the paper reading sheet of the legal pages, then FAQ, related
+  tiles and the pink CTA. Steps reuse the misregistered offset shadow as their number badge.
+*/
+/* The h1 is the container; its lines size themselves from the h1's width (like the landing hero). */
+.guide-title { container-type: inline-size; margin: 0; }
+.guide-title > span { font-size: clamp(1.5rem, calc(100cqi / var(--fit, 10.4)), 9rem); white-space: nowrap; }
+/* Closing CTA: same fit rule, capped lower so it stays a slogan, not a wall. */
+.guide-cta-title { font-size: min(8rem, calc((100vw - 2rem) / var(--fit, 10))); }
+/* From lg the buttons sit beside the headline: about 65 % of the 1440 px shell is left for it. */
+@media (min-width: 1024px) {
+  .guide-cta-title { font-size: min(8rem, calc(min(100vw - 2rem, 1440px) * .65 / var(--fit, 10))); }
+}
+@supports not (font-size: 1cqi) {
+  .guide-title > span { font-size: clamp(2rem, 7vw, 7rem); white-space: normal; }
+}
+
+.guide-prose > section > p + .legal-table-wrap,
+.guide-prose > section > p + ul,
+.guide-prose > section > p + ol,
+.guide-prose > section > .legal-table-wrap + ul,
+.guide-prose > section > .legal-table-wrap + ol { margin-top: 1.5rem; }
+.guide-prose > section > h2 + ul, .guide-prose > section > h2 + ol { margin-top: 0; }
+.guide-prose th[scope="row"] { font-weight: 700; }
+.guide-prose .legal-table a { font-weight: 700; }
+.guide-table td.tabular-nums { font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+.guide-steps { counter-reset: step; margin: 1.5rem 0 0; padding: 0; list-style: none; }
+.guide-steps li {
+  counter-increment: step;
+  position: relative;
+  min-height: 2.75rem;
+  padding: .55rem 0 .55rem 4rem;
+}
+.guide-steps li + li { margin-top: .75rem; border-top: 1px solid rgb(9 10 12 / .18); padding-top: 1.1rem; }
+.guide-steps li::before {
+  content: counter(step);
+  position: absolute;
+  left: 0;
+  top: .35rem;
+  display: grid;
+  width: 2.6rem;
+  height: 2.6rem;
+  place-items: center;
+  border: 2px solid var(--ink);
+  background: var(--yellow);
+  box-shadow: 4px 4px 0 var(--pink);
+  font-family: "Syne Variable", sans-serif;
+  font-weight: 800;
+  font-size: 1.1rem;
+}
+.guide-steps li + li::before { top: .9rem; }
+
+.legal-prose .guide-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .75rem 1.75rem;
+  margin-top: 1.75rem;
+}
+.legal-prose .guide-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: .35rem;
+  padding-bottom: .15rem;
+  border-bottom: 2px solid var(--ink);
+  font-weight: 700;
+  text-decoration: none;
+}
+.legal-prose .guide-links a:hover { background: none; border-color: var(--pink); color: var(--pink); }
+
+.guide-figure {
+  margin: 2.5rem 0 0;
+  padding: .75rem;
+  border: 2px solid var(--ink);
+  background: var(--ink);
+  box-shadow: 10px 10px 0 var(--pink);
+}
+.guide-figure img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
+.guide-figure figcaption { padding: .75rem .25rem 0; color: rgb(244 244 239 / .65); font-size: .72rem; font-weight: 700; letter-spacing: .08em; }
+.guide-footnote { margin-top: .75rem !important; color: rgb(9 10 12 / .62); font-size: .85rem; }
+.guide-contact address { font-size: .98rem; line-height: 1.55; }
+.guide-contact a { overflow-wrap: anywhere; }
 
 @media print {
   .legal-chrome, .site-footer, .rainbow-line, .skip-link { display: none !important; }

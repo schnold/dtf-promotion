@@ -1,18 +1,22 @@
 ---
+import GuidePage from '../../components/GuidePage.astro';
 import HomePage from '../../components/HomePage.astro';
 import { contentState } from '../../lib/admin-store';
 import { getAdminUser } from '../../lib/auth';
 import { toCms } from '../../lib/content';
+import { guideByPath } from '../../lib/guides';
 import { buildSiteView } from '../../lib/site';
 
 export const prerender = false;
 
 // The saved draft rendered exactly like the live page (noindex, never cached).
+// ?path=/dtf-druck-berlin shows a sub page instead of the landing page.
 const user = await getAdminUser(Astro.request.headers);
 if (!user) return Astro.redirect('/admin/login', 302);
 
 const { draft } = await contentState();
 const view = buildSiteView(toCms(draft));
+const guide = guideByPath(Astro.url.searchParams.get('path') ?? '');
 ---
 
-<HomePage view={view} preview />
+{guide ? <GuidePage view={view} guideKey={guide.key} preview /> : <HomePage view={view} preview />}

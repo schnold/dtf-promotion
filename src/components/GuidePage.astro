@@ -1,0 +1,434 @@
+---
+import '@fontsource-variable/archivo';
+import '@fontsource-variable/syne';
+import '../styles/global.css';
+import { ArrowUpRight, Clock, Mail, MapPin, MoveRight, Phone } from '@lucide/astro';
+import { GUIDES, guideContent, guideLinks, type GuideKey } from '../lib/guides';
+import { BERLIN, businessId, businessNode, websiteId } from '../lib/schema';
+import { absoluteSiteUrl, type SiteView } from '../lib/site';
+import { formatDimension, formatPrice, LOGO_SIZE_CM, motifsPerMeter, pageTokens } from '../lib/tokens';
+import SiteFooter from './SiteFooter.astro';
+import SiteHeader from './SiteHeader.astro';
+import SocialIcon from './SocialIcon.astro';
+
+interface Props {
+  view: SiteView;
+  guideKey: GuideKey;
+  /** Admin preview: noindex and a banner. */
+  preview?: boolean;
+}
+
+const { view, guideKey, preview = false } = Astro.props;
+const { cms, settings, COMPANY, SHOP, SITE_NAME } = view;
+const guide = GUIDES.find((item) => item.key === guideKey)!;
+const page = guideContent(cms, guideKey);
+const { t, priceStand } = pageTokens(view);
+const strip = (html: string) => html.replace(/<[^>]*>/g, '').replace(/\s+/g, ' ').trim();
+
+const canonicalUrl = absoluteSiteUrl(Astro.request, guide.path, cms);
+const homeUrl = absoluteSiteUrl(Astro.request, '/', cms);
+const pageTitle = t(page.seo.title);
+const pageDescription = t(page.seo.description);
+const imageUrl = absoluteSiteUrl(Astro.request, page.image.src, cms);
+const lastmod = /^\d{4}-\d{2}-\d{2}$/.test(page.seo.lastmod) ? page.seo.lastmod : cms.site.lastmod;
+const lastmodLabel = new Intl.DateTimeFormat('de-DE', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(`${lastmod}T00:00:00Z`));
+const verification = cms.site.verification;
+
+// The outlined headline fills the width: font size from the longest line (≈1.04 em per uppercase Syne glyph).
+const longestLine = Math.max(page.hero.h1Line1.length, page.hero.h1Line2.length, 8);
+const titleFit = (longestLine * 1.04 + 0.6).toFixed(2);
+const ctaLongest = Math.max(...page.cta.title.split(/<br\s*\/?>/i).map((line) => strip(line).length), 6);
+const ctaFit = (ctaLongest * 1.0 + 0.6).toFixed(2);
+
+const sections = page.sections.map((section) => ({
+  ...section,
+  title: t(section.title),
+  paragraphs: section.paragraphs.filter((p) => p.trim()).map(t),
+  list: section.list.filter((item) => item.trim()).map(t),
+  table: {
+    head: section.table.head.map(t),
+    rows: section.table.rows.filter((row) => row.some((cell) => cell.trim())).map((row) => row.map(t)),
+  },
+  links: section.links.filter((link) => link.label.trim() && link.href.trim()),
+}));
+const faqs = page.faq.items.filter((item) => item.question.trim()).map((item) => ({ question: t(item.question), answer: t(item.answer) }));
+const toc = [...sections.map((s) => ({ id: s.id, label: s.title })), ...(faqs.length ? [{ id: 'faq', label: t(page.faq.title) }] : [])];
+
+// ---- computed blocks (widgets): always in step with the price settings and company data
+const tiers = settings.tiers.map((tier) => ({
+  quantity: tier.quantity,
+  price: formatPrice.format(tier.pricePerMeter),
+  discount: Math.round((1 - tier.pricePerMeter / settings.basePricePerMeter) * 100),
+}));
+const px = (cm: number) => Math.round((cm / 2.54) * settings.recommendedDpi).toLocaleString('de-DE');
+const sizeLabel = (w: number, h: number) => `${formatDimension.format(w)} × ${formatDimension.format(h)} cm`;
+const motifs = [
+  { label: `Brustlogo`, widthCm: LOGO_SIZE_CM, heightCm: LOGO_SIZE_CM },
+  ...settings.formats.map((format) => ({ label: /^\d/.test(format.key) ? `${format.key.replace(/\s*M$/i, '')} Meter (volle Bahn)` : format.key, widthCm: format.widthCm, heightCm: format.heightCm })),
+];
+const pixelRows = motifs.map((motif) => [motif.label, sizeLabel(motif.widthCm, motif.heightCm), `${px(motif.widthCm)} × ${px(motif.heightCm)} px`]);
+const gangRows = motifs
+  .map((motif) => ({ ...motif, count: motifsPerMeter(motif.widthCm, motif.heightCm, settings.rollWidthCm) }))
+  .filter((motif) => motif.count > 1)
+  .map((motif) => [motif.label, sizeLabel(motif.widthCm, motif.heightCm), `${motif.count}`, `${formatPrice.format(settings.basePricePerMeter / motif.count)} €`]);
+const hours = COMPANY.openingHours.map((slot) => [slot.label, `${slot.opens}–${slot.closes} Uhr`]);
+
+const related = [
+  { path: '/', title: 'DTF Transfer bestellen', teaser: t('Meterware ab {price} € pro Meter, Preisrechner, Staffelpreise und B2B-Bundles.') },
+  ...guideLinks(cms).filter((item) => item.key !== guideKey).map((item) => ({ path: item.path, title: t(item.title), teaser: t(item.teaser) })),
+];
+
+// ---- structured data
+const bizId = businessId(Astro.request, cms);
+const breadcrumbId = `${canonicalUrl}#breadcrumb`;
+const meterOffer = {
+  '@type': 'Offer',
+  url: SHOP.meterware,
+  price: settings.basePricePerMeter.toFixed(2),
+  priceCurrency: 'EUR',
+  availability: 'https://schema.org/InStock',
+  priceSpecification: {
+    '@type': 'UnitPriceSpecification',
+    price: settings.basePricePerMeter.toFixed(2),
+    priceCurrency: 'EUR',
+    referenceQuantity: { '@type': 'QuantitativeValue', value: 1, unitCode: 'MTR' },
+  },
+  seller: { '@id': bizId },
+};
+const stepSection = sections.find((section) => section.listStyle === 'steps' && section.list.length);
+const extraNodes: object[] = [];
+if (guide.schema === 'Service') {
+  extraNodes.push({
+    '@type': 'Service',
+    '@id': `${canonicalUrl}#service`,
+    name: t(page.nav.title),
+    serviceType: 'DTF Druck',
+    description: strip(t(page.hero.lead)),
+    provider: { '@id': bizId },
+    areaServed: BERLIN,
+    availableChannel: {
+      '@type': 'ServiceChannel',
+      serviceLocation: { '@id': bizId },
+      servicePhone: COMPANY.phoneE164,
+      serviceUrl: SHOP.meterware,
+    },
+    offers: meterOffer,
+  });
+} else {
+  extraNodes.push({
+    '@type': 'Article',
+    '@id': `${canonicalUrl}#article`,
+    headline: t(page.nav.title),
+    description: pageDescription,
+    image: imageUrl,
+    inLanguage: 'de-DE',
+    datePublished: '2026-12-02',
+    dateModified: lastmod,
+    author: { '@id': bizId },
+    publisher: { '@id': bizId },
+    mainEntityOfPage: { '@id': `${canonicalUrl}#webpage` },
+    about: [{ '@type': 'Thing', name: 'DTF Transfer' }],
+  });
+}
+if (guide.schema === 'HowTo' && stepSection) {
+  extraNodes.push({
+    '@type': 'HowTo',
+    '@id': `${canonicalUrl}#howto`,
+    name: stepSection.title,
+    description: strip(t(page.hero.lead)),
+    image: imageUrl,
+    tool: [{ '@type': 'HowToTool', name: 'Transferpresse' }, { '@type': 'HowToTool', name: 'Backpapier oder Teflonfolie' }],
+    supply: [{ '@type': 'HowToSupply', name: 'DTF Transfer' }, { '@type': 'HowToSupply', name: 'Textil aus Baumwolle, Polyester oder Mischgewebe' }],
+    step: stepSection.list.map((item, i) => ({ '@type': 'HowToStep', position: i + 1, text: strip(item), url: `${canonicalUrl}#${stepSection.id}` })),
+  });
+}
+
+const jsonLd = JSON.stringify({
+  '@context': 'https://schema.org',
+  '@graph': [
+    businessNode(view, Astro.request),
+    { '@type': 'WebSite', '@id': websiteId(Astro.request, cms), url: homeUrl, name: SITE_NAME, inLanguage: 'de-DE', publisher: { '@id': bizId } },
+    {
+      '@type': 'WebPage',
+      '@id': `${canonicalUrl}#webpage`,
+      url: canonicalUrl,
+      name: pageTitle,
+      description: pageDescription,
+      inLanguage: 'de-DE',
+      isPartOf: { '@id': websiteId(Astro.request, cms) },
+      breadcrumb: { '@id': breadcrumbId },
+      primaryImageOfPage: { '@type': 'ImageObject', url: imageUrl, width: page.image.width, height: page.image.height },
+      dateModified: lastmod,
+      about: { '@id': bizId },
+      ...(guide.schema === 'Service' ? { mainEntity: { '@id': `${canonicalUrl}#service` }, contentLocation: BERLIN } : {}),
+    },
+    {
+      '@type': 'BreadcrumbList',
+      '@id': breadcrumbId,
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: SITE_NAME, item: homeUrl },
+        { '@type': 'ListItem', position: 2, name: t(page.nav.title), item: canonicalUrl },
+      ],
+    },
+    ...extraNodes,
+    ...(faqs.length
+      ? [{ '@type': 'FAQPage', '@id': `${canonicalUrl}#faq`, mainEntity: faqs.map((item) => ({ '@type': 'Question', name: strip(item.question), acceptedAnswer: { '@type': 'Answer', text: strip(item.answer) } })) }]
+      : []),
+  ],
+}).replace(/</g, '\\u003c');
+
+---
+
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={pageDescription} />
+    <meta name="robots" content={preview ? 'noindex,nofollow' : 'index,follow,max-image-preview:large,max-snippet:-1'} />
+    <meta name="theme-color" content="#090a0c" />
+    <meta name="geo.region" content="DE-BE" />
+    <meta name="geo.placename" content={`${COMPANY.city}-${COMPANY.district}`} />
+    {verification.google && <meta name="google-site-verification" content={verification.google} />}
+    {verification.bing && <meta name="msvalidate.01" content={verification.bing} />}
+    <meta property="og:type" content="article" />
+    <meta property="og:locale" content="de_DE" />
+    <meta property="og:site_name" content={SITE_NAME} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={pageDescription} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={imageUrl} />
+    <meta property="og:image:width" content={String(page.image.width)} />
+    <meta property="og:image:height" content={String(page.image.height)} />
+    <meta property="og:image:alt" content={page.image.alt} />
+    <meta property="article:modified_time" content={lastmod} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={pageTitle} />
+    <meta name="twitter:description" content={pageDescription} />
+    <meta name="twitter:image" content={imageUrl} />
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <script type="application/ld+json" set:html={jsonLd} />
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">{cms.site.skipLink}</a>
+    {preview && <p class="preview-banner" role="status">Vorschau des Entwurfs – nicht öffentlich. <a href="/admin">Zurück zum Admin</a></p>}
+    <div class="rainbow-line fixed inset-x-0 top-0 z-[70] h-1"></div>
+
+    <SiteHeader view={view} path={guide.path} />
+
+    <main id="main-content" tabindex="-1">
+      <section class="border-b border-white/20 bg-ink pb-14 pt-8 sm:pb-20 sm:pt-12">
+        <div class="container-shell">
+          <nav aria-label="Brotkrümelnavigation" class="text-sm font-semibold text-white/55">
+            <ol class="flex flex-wrap items-center gap-2">
+              <li><a href="/" class="hover:text-cyan">Startseite</a></li>
+              <li aria-hidden="true">/</li>
+              <li><span aria-current="page" class="text-white">{t(page.nav.title)}</span></li>
+            </ol>
+          </nav>
+          <p class="mt-10 flex items-center gap-3 text-sm font-semibold sm:mt-14">
+            <span class="inline-block size-2 shrink-0 animate-pulse rounded-full bg-cyan"></span>
+            {t(page.hero.eyebrow)}
+          </p>
+          <div class="mt-6 max-w-[1200px]">
+            <h1 class="guide-title hero-word uppercase" style={`--fit:${titleFit}`}>
+              <span class="block">{t(page.hero.h1Line1)}</span>
+              <span class="ink-outline block">{t(page.hero.h1Line2)}</span>
+            </h1>
+            <div class="mt-8 grid gap-8 border-t border-white/40 pt-6 lg:grid-cols-[1fr_auto] lg:items-end">
+              <p class="max-w-3xl text-lg leading-relaxed text-white/80 sm:text-xl">{t(page.hero.lead)}</p>
+              <div class="flex flex-wrap gap-3">
+                <a href={page.hero.ctaHref} rel={page.hero.ctaHref.startsWith('http') ? 'noopener' : undefined} class="btn h-14 min-h-14 rounded-none border-0 bg-pink px-7 font-bold text-white shadow-none hover:bg-yellow hover:text-ink">{t(page.hero.ctaLabel)} <MoveRight size={19} /></a>
+                {page.hero.secondaryCtaLabel && (
+                  <a href={page.hero.secondaryCtaHref} rel={page.hero.secondaryCtaHref.startsWith('http') ? 'noopener' : undefined} class="btn h-14 min-h-14 rounded-none border border-white/50 bg-transparent px-6 text-white hover:bg-white hover:text-ink">{t(page.hero.secondaryCtaLabel)}</a>
+                )}
+              </div>
+            </div>
+            <p class="mt-8 text-xs font-bold text-white/50">Aktualisiert am <time datetime={lastmod}>{lastmodLabel}</time> · Preise {priceStand}</p>
+          </div>
+        </div>
+      </section>
+
+      {page.facts.length > 0 && (
+        <section class="border-b border-white/20 bg-paper text-ink" aria-label="Eckdaten">
+          <div class="container-shell grid grid-cols-2 lg:grid-cols-4">
+            {page.facts.map((fact, i) => (
+              <div class:list={["min-w-0 px-4 py-8 sm:px-8 sm:py-10", i % 2 === 0 ? 'border-r border-black/20' : '', i < 2 ? 'border-b border-black/20 lg:border-b-0' : '', i === 1 ? 'lg:border-r' : '', i === 2 ? 'lg:border-r' : '']}>
+                <div class="fact-value font-display font-extrabold tracking-[-.05em]">{t(fact.value)}</div>
+                <div class="mt-2 text-xs font-semibold text-black/60 sm:text-sm">{t(fact.label)}</div>
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
+
+      <section class="legal-body bg-paper py-14 text-ink sm:py-20">
+        <div class="container-shell grid grid-cols-[minmax(0,1fr)] gap-12 lg:grid-cols-[minmax(0,17rem)_minmax(0,1fr)] lg:gap-16 xl:gap-24">
+          <aside>
+            <nav class="legal-toc" aria-label="Inhalt dieser Seite">
+              <p class="legal-toc-title">Inhalt</p>
+              <ol>
+                {toc.map((item) => (
+                  <li><a href={`#${item.id}`}>{item.label}</a></li>
+                ))}
+              </ol>
+            </nav>
+          </aside>
+          <article class="legal-prose guide-prose">
+            {sections.map((section, index) => (
+              <section id={section.id} aria-labelledby={`${section.id}-title`}>
+                <h2 id={`${section.id}-title`}>{section.title}</h2>
+                {section.paragraphs.map((paragraph) => <p set:html={paragraph} />)}
+
+                {section.widget === 'contact' && (
+                  <div class="legal-note guide-contact mt-8">
+                    <p class="legal-note-title">Werkstatt & Abholung</p>
+                    <address class="grid gap-5 sm:grid-cols-2">
+                      <div class="flex gap-3"><MapPin size={20} class="mt-1 shrink-0" aria-hidden="true" /><span><strong>{COMPANY.brand} ({COMPANY.legalName})</strong><br />{COMPANY.street}<br />{COMPANY.postalCode} {COMPANY.city}-{COMPANY.district}<br /><a href={COMPANY.googleRatingUrl} rel="noopener">Route in Google Maps</a></span></div>
+                      <div class="flex gap-3"><Clock size={20} class="mt-1 shrink-0" aria-hidden="true" /><span><strong>Öffnungszeiten</strong>{hours.map(([label, time]) => <><br />{label}: {time}</>)}</span></div>
+                      <div class="flex gap-3"><Phone size={20} class="mt-1 shrink-0" aria-hidden="true" /><span><strong>Telefon</strong><br /><a href={COMPANY.phoneHref}>{COMPANY.phoneDisplay}</a><br /><a href={COMPANY.whatsapp} rel="noopener">WhatsApp schreiben</a></span></div>
+                      <div class="flex gap-3"><Mail size={20} class="mt-1 shrink-0" aria-hidden="true" /><span><strong>E-Mail</strong><br /><a href={`mailto:${COMPANY.email}`}>{COMPANY.email}</a><br />Google-Bewertung {COMPANY.googleRating}/5</span></div>
+                    </address>
+                  </div>
+                )}
+
+                {section.widget === 'tiers' && (
+                  <div class="legal-table-wrap mt-8">
+                    <table class="legal-table guide-table">
+                      <caption class="sr-only">Staffelpreise DTF Transfer Meterware pro Meter, {priceStand}</caption>
+                      <thead><tr><th scope="col">Ab Menge</th><th scope="col">€ pro Meter</th><th scope="col">Ersparnis</th></tr></thead>
+                      <tbody>
+                        {tiers.map((tier) => (
+                          <tr><td>{tier.quantity} m</td><td class="tabular-nums">{tier.price} €</td><td class="tabular-nums">{tier.discount > 0 ? `−${tier.discount} %` : 'Basispreis'}</td></tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                )}
+
+                {section.widget === 'pixels' && (
+                  <div class="legal-table-wrap mt-8">
+                    <table class="legal-table guide-table">
+                      <caption class="sr-only">Mindestpixel für DTF-Motive bei {settings.recommendedDpi} dpi</caption>
+                      <thead><tr><th scope="col">Motiv</th><th scope="col">Druckgröße</th><th scope="col">Pixel bei {settings.recommendedDpi} dpi</th></tr></thead>
+                      <tbody>{pixelRows.map((row) => <tr>{row.map((cell, i) => (i === 0 ? <th scope="row">{cell}</th> : <td class="tabular-nums">{cell}</td>))}</tr>)}</tbody>
+                    </table>
+                  </div>
+                )}
+
+                {section.widget === 'gangsheet' && (
+                  <div class="legal-table-wrap mt-8">
+                    <table class="legal-table guide-table">
+                      <caption class="sr-only">Motive pro Meter DTF ({formatDimension.format(settings.rollWidthCm)} × 100 cm, 5 mm Abstand) und rechnerischer Preis je Motiv</caption>
+                      <thead><tr><th scope="col">Motiv</th><th scope="col">Größe</th><th scope="col">pro Meter</th><th scope="col">je Motiv*</th></tr></thead>
+                      <tbody>{gangRows.map((row) => <tr>{row.map((cell, i) => (i === 0 ? <th scope="row">{cell}</th> : <td class="tabular-nums">{cell}</td>))}</tr>)}</tbody>
+                    </table>
+                  </div>
+                )}
+                {section.widget === 'gangsheet' && <p class="guide-footnote">* Rechnerisch bei {formatPrice.format(settings.basePricePerMeter)} € pro Meter ({priceStand}), ohne Versand. Mit Staffelpreisen wird jedes Motiv günstiger.</p>}
+
+                {section.table.head.length > 0 && section.table.rows.length > 0 && (
+                  <div class="legal-table-wrap mt-8">
+                    <table class="legal-table guide-table">
+                      <thead><tr>{section.table.head.map((cell) => <th scope="col">{cell}</th>)}</tr></thead>
+                      <tbody>{section.table.rows.map((row) => <tr>{row.map((cell, i) => (i === 0 ? <th scope="row" set:html={cell} /> : <td set:html={cell} />))}</tr>)}</tbody>
+                    </table>
+                  </div>
+                )}
+
+                {section.list.length > 0 && (section.listStyle === 'steps'
+                  ? <ol class="guide-steps">{section.list.map((item) => <li set:html={item} />)}</ol>
+                  : <ul>{section.list.map((item) => <li set:html={item} />)}</ul>)}
+
+                {section.links.length > 0 && (
+                  <p class="guide-links">
+                    {section.links.map((link) => (
+                      <a href={link.href} rel={link.href.startsWith('http') ? 'noopener' : undefined}>{t(link.label)} <ArrowUpRight size={16} aria-hidden="true" /></a>
+                    ))}
+                  </p>
+                )}
+
+                {index === 0 && (
+                  <figure class="guide-figure">
+                    <img src={page.image.src} width={page.image.width} height={page.image.height} loading="lazy" decoding="async" alt={page.image.alt} />
+                    {page.image.caption && <figcaption>{page.image.caption}</figcaption>}
+                  </figure>
+                )}
+              </section>
+            ))}
+          </article>
+        </div>
+      </section>
+
+      {faqs.length > 0 && (
+        <section id="faq" class="border-y border-white/20 bg-ink py-20 sm:py-28">
+          <div class="container-shell grid grid-cols-[minmax(0,1fr)] gap-12 lg:grid-cols-[.8fr_1.2fr]">
+            <div>
+              <p class="font-bold text-cyan">HÄUFIGE FRAGEN</p>
+              <h2 class="font-display mt-5 text-4xl font-extrabold leading-[.94] tracking-[-.06em] hyphens-auto [overflow-wrap:anywhere] sm:text-6xl">{t(page.faq.title)}</h2>
+              <div class="mt-8 flex flex-col items-start gap-3 font-bold">
+                <a href={SHOP.contact} rel="noopener" class="inline-flex items-center gap-2 border-b-2 border-white pb-1 hover:border-pink hover:text-pink">Noch eine Frage? Direkt zu Selini <ArrowUpRight size={18} /></a>
+                <a href={COMPANY.phoneHref} class="inline-flex items-center gap-2 border-b-2 border-white/40 pb-1 text-white/80 hover:border-pink hover:text-pink">{COMPANY.phoneDisplay}</a>
+              </div>
+            </div>
+            <div class="border-t-2 border-white">
+              {faqs.map((item) => (
+                <details class="group border-b-2 border-white/80 py-2">
+                  <summary class="flex cursor-pointer items-center justify-between gap-6 py-5 text-left">
+                    <h3 class="font-display text-xl font-bold sm:text-2xl">{item.question}</h3><span class="faq-plus shrink-0 text-3xl font-light transition-transform" aria-hidden="true">+</span>
+                  </summary>
+                  <p class="max-w-2xl pb-6 pr-10 leading-relaxed text-white/70">{item.answer}</p>
+                </details>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
+      <section class="bg-yellow py-20 text-ink sm:py-24" aria-labelledby="related-title">
+        <div class="container-shell">
+          <p class="font-bold">WEITERLESEN</p>
+          <h2 id="related-title" class="font-display mt-4 text-4xl font-extrabold leading-[.94] tracking-[-.06em] sm:text-6xl">Mehr zu DTF aus Berlin</h2>
+          <ul class="mt-10 grid gap-4 md:grid-cols-2 xl:grid-cols-4">
+            {related.map((item, i) => (
+              <li>
+                <a href={item.path} class:list={["group flex h-full flex-col border-2 border-ink p-7 transition-shadow hover:shadow-[8px_8px_0_#090a0c]", i === 0 ? 'bg-ink text-white' : 'bg-paper']}>
+                  <span class="font-display text-2xl font-bold leading-tight">{item.title}</span>
+                  <span class:list={["mt-4 flex-1 text-sm leading-relaxed", i === 0 ? 'text-white/70' : 'text-black/65']}>{item.teaser}</span>
+                  <span class="mt-6 inline-flex items-center gap-2 text-sm font-bold group-hover:text-pink">Weiterlesen <MoveRight size={16} aria-hidden="true" /></span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <section class="relative overflow-hidden bg-pink py-20 text-white sm:py-28">
+        <div class="absolute inset-0 opacity-20 [background-image:linear-gradient(rgba(255,255,255,.35)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,.35)_1px,transparent_1px)] [background-size:42px_42px]"></div>
+        <div class="container-shell relative">
+          <div class="flex flex-col items-start gap-10 lg:flex-row lg:items-end lg:justify-between">
+            <div>
+              <div class="flex items-center gap-2 font-bold"><MapPin size={20} /> {t(page.cta.eyebrow)}</div>
+              <h2 class="guide-cta-title font-display mt-6 font-extrabold uppercase leading-[.84] tracking-[-.075em]" style={`--fit:${ctaFit}`} set:html={page.cta.title} />
+              <p class="mt-6 max-w-xl text-lg text-white/85">{t(page.cta.text)}</p>
+            </div>
+            <div class="flex shrink-0 flex-col gap-3 sm:flex-row lg:flex-col lg:items-end">
+              <a href={page.cta.ctaHref} rel="noopener" class="btn h-16 min-h-16 rounded-none border-2 border-ink bg-yellow px-8 text-base font-bold text-ink shadow-[8px_8px_0_#090a0c] hover:translate-x-1 hover:translate-y-1 hover:shadow-[4px_4px_0_#090a0c]">{t(page.cta.ctaLabel)} <ArrowUpRight size={20} /></a>
+              <div class="flex flex-wrap gap-3">
+                {page.cta.secondaryLabel && <a href={page.cta.secondaryHref} rel="noopener" class="btn h-14 min-h-14 rounded-none border-2 border-white bg-transparent px-6 font-bold text-white hover:bg-white hover:text-ink">{t(page.cta.secondaryLabel)}</a>}
+                <a href={COMPANY.whatsapp} rel="noopener" target="_blank" class="btn h-14 min-h-14 rounded-none border-0 bg-[#25D366] px-6 font-bold text-ink hover:bg-[#1ebe57] hover:text-ink"><SocialIcon name="whatsapp" size={20} /> WhatsApp</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <SiteFooter view={view} />
+  </body>
+</html>

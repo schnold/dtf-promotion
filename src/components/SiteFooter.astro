@@ -1,6 +1,7 @@
 ---
 import { ArrowUpRight, Lock, Star } from '@lucide/astro';
 import { fill } from '../lib/cms';
+import { guideLinks } from '../lib/guides';
 import type { SiteView } from '../lib/site';
 import BerlinBear from './BerlinBear.astro';
 import SeliniLogo from './SeliniLogo.astro';
@@ -21,12 +22,14 @@ const priceStand = fill(cms.pages.home.common.priceStand, { priceUpdated: settin
 // Same set and order as the selini-shirt.de footer: WhatsApp first, then the social profiles.
 const socialLinks = [{ label: 'WhatsApp', href: COMPANY.whatsapp }, ...COMPANY.social];
 const currentPath = Astro.url.pathname.replace(/\/$/, '') || '/';
+// Sub pages: linked from every page so they are crawled and get internal link equity.
+const guides = guideLinks(cms);
 ---
 
 <footer class="site-footer relative border-t border-white/20 bg-ink py-12 text-white sm:py-16">
-  <div class="container-shell grid gap-12 border-b border-white/20 pb-12 md:grid-cols-2 xl:grid-cols-[1.4fr_1fr_1fr_1fr]">
+  <div class="container-shell grid gap-12 border-b border-white/20 pb-12 md:grid-cols-2 xl:grid-cols-[1.3fr_1fr_1fr_1fr_1fr]">
     <div>
-      <a href={homeHref} class="font-display text-2xl font-extrabold tracking-[-.06em]">{logo.first}<span class="text-yellow">/</span>{logo.second}</a>
+      <a href={homeHref} class="font-display text-xl font-extrabold tracking-[-.06em] sm:text-2xl">{logo.first}<span class="text-yellow">/</span>{logo.second}</a>
       <div class="mt-5 flex items-center gap-3">
         <span class="text-xs font-bold uppercase tracking-[.14em] text-white/45">Ein Angebot von</span>
         <SeliniLogo href={SHOP.home} height={40} class="hover:opacity-80" />
@@ -48,6 +51,15 @@ const currentPath = Astro.url.pathname.replace(/\/$/, '') || '/';
           <a href={link.href} rel="noopener" target="_blank" aria-label={link.label} title={link.label} class={`print-sphere print-sphere--${link.label.toLowerCase()}`}>
             <SocialIcon name={link.label} size={20} />
           </a>
+        ))}
+      </nav>
+    </div>
+    <div>
+      <h2 class="text-sm font-bold text-white/45">{footer.guidesTitle}</h2>
+      <nav class="mt-4 flex flex-col items-start gap-3 text-sm" aria-label={footer.guidesNavAriaLabel}>
+        <a href={homeHref === '#top' ? '#preise' : '/#preise'} class="hover:text-cyan">DTF Transfer Preise</a>
+        {guides.map((guide) => (
+          <a href={guide.path} aria-current={guide.path === currentPath ? 'page' : undefined} class="hover:text-cyan aria-[current=page]:text-yellow">{guide.title}</a>
         ))}
       </nav>
     </div>

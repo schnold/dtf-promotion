@@ -1,0 +1,12 @@
+---
+import GuidePage from '../components/GuidePage.astro';
+import { getPublishedContent, publicCacheHeaders } from '../lib/content';
+
+export const prerender = false;
+
+// Text from cms.json `pages.dtfVsSiebdruck` (editable in /admin); route and schema type in src/lib/guides.ts.
+const content = await getPublishedContent();
+publicCacheHeaders(Astro.response.headers, content);
+---
+
+<GuidePage view={content.view} guideKey="dtfVsSiebdruck" />

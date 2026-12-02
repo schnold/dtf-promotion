@@ -15,6 +15,12 @@ const contentSecurityPolicy = (nonce: string) => [
 ].join('; ');
 
 export const onRequest = defineMiddleware(async (context, next) => {
+  // One URL per page: /dtf-druck-berlin/ → /dtf-druck-berlin (301), so links with a slash never split ranking signals.
+  const { pathname, search } = context.url;
+  if (pathname.length > 1 && pathname.endsWith('/') && !pathname.startsWith('/admin') && !pathname.startsWith('/api/')) {
+    return new Response(null, { status: 301, headers: { Location: `${pathname.replace(/\/+$/, '') || '/'}${search}` } });
+  }
+
   const nonceBytes = crypto.getRandomValues(new Uint8Array(18));
   const nonce = Array.from(nonceBytes, (byte) => byte.toString(16).padStart(2, '0')).join('');
   context.locals.cspNonce = nonce;

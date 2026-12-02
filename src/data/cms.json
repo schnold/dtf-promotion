@@ -10,7 +10,17 @@
     },
     "liveUrl": "https://dtf-transferprint.de",
     "name": "DTF Transferprint",
-    "lastmod": "2026-11-26",
+    "lastmod": "2026-12-02",
+    "verification": {
+      "_label": "Suchmaschinen-Verifizierung",
+      "_help": "Bestätigungscodes aus der Google Search Console und den Bing Webmaster Tools (nur der Inhalt des content-Attributs). Leer lassen, wenn die Domain per DNS bestätigt ist.",
+      "_hints": {
+        "google": "Wert aus <meta name=\"google-site-verification\" content=\"…\">",
+        "bing": "Wert aus <meta name=\"msvalidate.01\" content=\"…\">"
+      },
+      "google": "",
+      "bing": ""
+    },
     "seo": {
       "_label": "SEO-Vorlagen Startseite",
       "_help": "Titel und Meta-Beschreibung der Startseite. Preise werden automatisch aus der Preisverwaltung eingesetzt.",
@@ -37,14 +47,16 @@
       "_label": "Kopfzeile & Navigation",
       "_hints": {
         "ariaLabel": "Vorlesetext für Screenreader",
-        "ctaPrefix": "Wird nur auf breiteren Bildschirmen vor dem Button-Text angezeigt"
+        "ctaPrefix": "Wird nur auf breiteren Bildschirmen vor dem Button-Text angezeigt",
+        "navLinks": "Links mit # führen zu Abschnitten der Startseite, Links mit / zu eigenen Seiten. Höchstens 6 Einträge, sonst wird die Leiste zu breit."
       },
       "ariaLabel": "Hauptnavigation",
-      "links": [
+      "navLinks": [
         { "label": "Preise", "href": "#preise" },
-        { "label": "Pressen", "href": "#pressen" },
-        { "label": "Datei", "href": "#datei" },
-        { "label": "Vergleich", "href": "#vergleich" },
+        { "label": "Berlin", "href": "/dtf-druck-berlin" },
+        { "label": "Pressen", "href": "/dtf-transfer-pressen" },
+        { "label": "Druckdaten", "href": "/dtf-druckdaten" },
+        { "label": "Vergleich", "href": "/dtf-vs-siebdruck" },
         { "label": "FAQ", "href": "#faq" }
       ],
       "ctaPrefix": "Zum",
@@ -78,6 +90,8 @@
       ],
       "legalNavTitle": "Rechtliches",
       "legalNavAriaLabel": "Rechtliche Informationen",
+      "guidesTitle": "DTF in Berlin & Ratgeber",
+      "guidesNavAriaLabel": "Ratgeber-Seiten",
       "copyright": "© {year} {legalName}. Alle Rechte vorbehalten. Alle Preise {priceStand}.",
       "madeIn": "Made in Berlin"
     }
@@ -89,7 +103,8 @@
       "_hints": {
         "phoneHref": "Telefon-Link, z. B. tel:+491791298038",
         "phoneE164": "Telefon im internationalen Format für Google (strukturierte Daten)",
-        "googleRating": "Anzeige-Wert, z. B. 4,9"
+        "googleRating": "Anzeige-Wert, z. B. 4,9",
+        "openingHours": "Öffnungszeiten laut selini-shirt.de/kontakt (Stand Dezember 2026). label = Anzeige (z. B. Mo–Fr); days = englische Wochentage mit Komma (Monday, Tuesday, …) für Google; opens/closes im Format HH:MM."
       },
       "legalName": "BYSELINI UG",
       "brand": "Selini-Shirt",
@@ -104,6 +119,10 @@
       "whatsapp": "https://wa.me/4917660976813",
       "googleRating": "4,9",
       "googleRatingUrl": "https://maps.app.goo.gl/RUx3953YcBxNfUqA8",
+      "openingHours": [
+        { "label": "Mo–Fr", "days": "Monday, Tuesday, Wednesday, Thursday, Friday", "opens": "09:00", "closes": "18:00" },
+        { "label": "Sa", "days": "Saturday", "opens": "10:00", "closes": "14:00" }
+      ],
       "social": [
         { "label": "Instagram", "href": "https://www.instagram.com/selini.transferprint/" },
         { "label": "Facebook", "href": "https://www.facebook.com/SeliniTransferprint/" },
@@ -454,6 +473,22 @@
           }
         ]
       },
+      "deepLinks": {
+        "_label": "Links zu den Ratgeber-Seiten",
+        "_help": "Linktexte in den Abschnitten der Startseite, die auf die Unterseiten führen. Beschreibende Texte helfen Google, die Unterseiten einzuordnen.",
+        "production": "DTF Druck in Berlin: Abholung, Öffnungszeiten, Ablauf",
+        "pressing": "Komplette Pressanleitung mit Fehlerhilfe",
+        "files": "Leitfaden: DTF-Druckdaten und Gang Sheet anlegen",
+        "comparison": "DTF oder Siebdruck? Ausführlicher Vergleich mit Kosten"
+      },
+      "guides": {
+        "_label": "Ratgeber-Kacheln (vor dem FAQ)",
+        "_help": "Die Kacheln selbst kommen aus den Unterseiten (Navigation → Titel und Teaser).",
+        "eyebrow": "DTF IN BERLIN & RATGEBER",
+        "title": "Abholen, pressen, Datei anlegen.",
+        "intro": "Die wichtigsten Fragen rund um DTF auf eigenen Seiten: Werkstatt und Abholung in Berlin-Steglitz, Pressparameter, Druckdaten und der Vergleich mit Siebdruck. Mit Zahlen statt Werbetext.",
+        "linkLabel": "Weiterlesen"
+      },
       "faq": {
         "_label": "FAQ",
         "_hints": {
@@ -488,6 +523,671 @@
         "ctaLabel": "DTF Meterware im Shop bestellen",
         "quoteLabel": "Angebot anfragen",
         "whatsappLabel": "WhatsApp"
+      }
+    },
+    "dtfDruckBerlin": {
+      "_label": "Unterseite: DTF Druck Berlin",
+      "_path": "/dtf-druck-berlin",
+      "_help": "Lokale Seite für Suchen wie „DTF Druck Berlin“, „DTF Transfer Berlin abholen“. Platzhalter in allen Texten: {price}, {lowestTierPrice}, {rollWidth}, {rollArea}, {priceStand}, {priceUpdated}, {delivery}, {years}, {dpi}, {hours}, {phone}, {rating}, {a4Price}, {a6Price}, {logoPrice}, {logoPriceLowest}. In Absätzen, Listen und Tabellen sind Links (<a href>) und <strong> erlaubt.",
+      "seo": {
+        "_label": "SEO",
+        "_hints": {
+          "title": "Max. 60 Zeichen, Keyword zuerst",
+          "description": "140–160 Zeichen mit Nutzen und Zahl",
+          "lastmod": "Datum der letzten inhaltlichen Änderung (JJJJ-MM-TT): Sitemap und „Aktualisiert“-Hinweis"
+        },
+        "title": "DTF Druck Berlin – Transfers ab {price} €/m abholen | Selini",
+        "description": "DTF Druck in Berlin-Steglitz: Transfers aus eigener Produktion ab {price} € pro Meter, ab 1 Stück, fertig in 24–48 h. Abholen oder Versand in 1–2 Tagen.",
+        "lastmod": "2026-12-02"
+      },
+      "nav": {
+        "_label": "Navigation & Kachel",
+        "_hints": { "label": "Kurzer Name in Kopfzeile und Fußzeile", "title": "Titel der Kachel auf der Startseite und unter „Weitere Seiten“", "teaser": "Ein Satz für die Kachel" },
+        "label": "DTF Druck Berlin",
+        "title": "DTF Druck in Berlin",
+        "teaser": "Werkstatt in Steglitz, Öffnungszeiten, Abholung oder Versand, Preise und Ablauf."
+      },
+      "hero": {
+        "_label": "Kopfbereich",
+        "_hints": { "lead": "Die Antwort in 40–70 Wörtern: wird von Google und KI-Suchen gern zitiert", "h1Line2": "Zweite Zeile (Outline-Schrift)" },
+        "eyebrow": "Klingsorstraße 31-33 · 12167 Berlin-Steglitz",
+        "h1Line1": "DTF Druck",
+        "h1Line2": "in Berlin.",
+        "lead": "Selini-Shirt druckt DTF Transfers in der eigenen Werkstatt in Berlin-Steglitz. Du bestellst Meterware mit {rollWidth} cm Breite ab {price} € pro Meter, schon ab 1 Stück, und holst sie 24–48 Stunden nach Zahlungseingang in der Klingsorstraße ab oder bekommst sie in 1–2 Werktagen geliefert. Wer nicht selbst presst, lässt Firmenshirts ab 15 Stück gleich hier veredeln.",
+        "ctaLabel": "DTF Meterware bestellen",
+        "ctaHref": "https://selini-shirt.de/product/dtf-transfer-meterware-bestellen",
+        "secondaryCtaLabel": "Route in Google Maps",
+        "secondaryCtaHref": "https://maps.app.goo.gl/RUx3953YcBxNfUqA8"
+      },
+      "image": { "src": "/images/dtf-production.webp", "alt": "Rollendrucker produziert eine farbige DTF-Transferfolie in der Druckwerkstatt", "width": 1672, "height": 941, "caption": "DTF-PRODUKTION · SYMBOLBILD" },
+      "facts": [
+        { "value": "ab {price} €", "label": "pro Meter · {rollWidth} × 100 cm" },
+        { "value": "24–48 h", "label": "Produktion nach Zahlungseingang" },
+        { "value": "9–18 Uhr", "label": "Mo–Fr geöffnet, Sa 10–14 Uhr · Abholung in Steglitz" },
+        { "value": "{rating}/5", "label": "Google-Bewertung von Selini-Shirt" }
+      ],
+      "sections": [
+        {
+          "id": "werkstatt",
+          "title": "Wo kann ich in Berlin DTF Transfers drucken lassen?",
+          "paragraphs": [
+            "In der Werkstatt von Selini-Shirt (BYSELINI UG) in der Klingsorstraße 31-33 in Berlin-Steglitz. Hier wird seit über {years} Jahren Textil veredelt: Siebdruck, DTF und DTI, Stick, Sublimation sowie Flex und Flock entstehen unter einem Dach. Die DTF Transfers werden nicht an eine Partnerdruckerei weitergereicht, sondern im Haus gedruckt, gepudert und fixiert.",
+            "Laut Shop ist die DTF/DTI-Anlage eine von nur drei Maschinen dieser Art in Europa. Gedruckt wird mit wasserbasierten Farben, der Datencheck vor dem Druck ist kostenlos. Mehr über die Werkstatt erzählt die Seite <a href=\"https://selini-shirt.de/ueber-uns/\">Über Selini-Shirt</a>."
+          ],
+          "widget": "contact",
+          "listStyle": "bullets",
+          "list": [],
+          "table": { "head": [], "rows": [] },
+          "links": []
+        },
+        {
+          "id": "abholung",
+          "title": "Abholen in Steglitz oder liefern lassen?",
+          "paragraphs": [
+            "Beides geht. Nach Zahlungseingang werden die Transfers in 24–48 Stunden produziert. Danach holst du sie während der Öffnungszeiten ({hours}) in der Klingsorstraße ab oder lässt sie verschicken: Der Versand innerhalb Deutschlands dauert 1–2 Werktage, das gilt auch für Lieferungen nach Mitte, Kreuzberg, Neukölln, Pankow oder Spandau.",
+            "Stimm die Abholung am besten kurz per Telefon oder WhatsApp ab, damit deine Bestellung bereitliegt. Für dringende Projekte sind laut Selini-Shirt Express-Lieferungen nach Absprache möglich."
+          ],
+          "widget": "",
+          "listStyle": "bullets",
+          "list": [],
+          "table": {
+            "head": ["Option", "Wann fertig?", "Hinweis"],
+            "rows": [
+              ["Abholung in Steglitz", "24–48 h nach Zahlungseingang", "{hours}, vorher kurz anrufen"],
+              ["Versand in Deutschland", "Produktion + 1–2 Werktage", "Versandkosten zeigt der Warenkorb"],
+              ["Express", "nach Absprache", "per Telefon ({phone}) oder WhatsApp"]
+            ]
+          },
+          "links": []
+        },
+        {
+          "id": "preise",
+          "title": "Was kostet DTF Druck in Berlin?",
+          "paragraphs": [
+            "Ein Meter DTF Transfer ({rollWidth} × 100 cm) kostet {price} € ({priceStand}). Ab 5 Metern sinkt der Meterpreis, bei 500 Metern liegt er bei {lowestTierPrice} €. Siebkosten wie im Siebdruck fallen nicht an: Bezahlt wird die bestellte Meterlänge.",
+            "Rechnerisch kostet ein A4-Motiv damit rund {a4Price} €, ein A6-Motiv rund {a6Price} €, wenn du die Motive mit 5 mm Abstand auf einem Gang Sheet anordnest (6 × A4 oder 30 × A6 pro Meter). Den Flächenpreis für deine Formate zeigt der <a href=\"/#preise\">DTF-Preisrechner</a>, verbindlich ist der Preis im <a href=\"https://selini-shirt.de/product/dtf-transfer-meterware-bestellen\">Shop von Selini-Shirt</a>."
+          ],
+          "widget": "tiers",
+          "listStyle": "bullets",
+          "list": [],
+          "table": { "head": [], "rows": [] },
+          "links": [
+            { "label": "DTF Transfer Meterware 56 cm bestellen", "href": "https://selini-shirt.de/product/dtf-transfer-meterware-bestellen" },
+            { "label": "DTF Bundles für Wiederverkäufer", "href": "https://selini-shirt.de/products/?category=dtf-tranfer-bundles-b2b-wiederverkaeufer" }
+          ]
+        },
+        {
+          "id": "veredeln",
+          "title": "Selbst pressen oder in Berlin veredeln lassen?",
+          "paragraphs": [
+            "Mit einer Transferpresse presst du DTF selbst: 130–150 °C, 7–8 Sekunden, Folie heiß abziehen, 3–4 Sekunden nachpressen. Die komplette <a href=\"/dtf-transfer-pressen\">Anleitung zum DTF-Pressen</a> erklärt Einstellungen je Stoff und typische Fehler.",
+            "Ohne eigene Presse übernimmt Selini-Shirt die Veredelung: <a href=\"https://selini-shirt.de/product/t-shirts-firmenlogo-bedrucken-besticken-berlin\">T-Shirts mit Firmenlogo</a> gibt es ab 15 Stück für 7,00 € pro Stück inklusive Druck, ab 100 Stück für 4,90 € und ab 1000 Stück für 3,50 € (Stand {priceUpdated}, Preis laut Shop). Fertig veredelte Textilien sind in 5–10 Werktagen fertig."
+          ],
+          "widget": "",
+          "listStyle": "bullets",
+          "list": [
+            "<strong>Selbst pressen:</strong> ab 1 Stück, volle Kontrolle über Platzierung und Textil, ideal für Nachbestellungen und Einzelstücke.",
+            "<strong>Veredeln lassen:</strong> ab 15 Stück, Textil, Druck und Platzierung aus einer Hand, Logo Brust links 10 × 10 cm und/oder Rücken bis A3.",
+            "<strong>Stick statt Druck:</strong> Für Poloshirts und Workwear gibt es bei Selini-Shirt auch <a href=\"https://selini-shirt.de/direkteinstickung/\">Direkteinstickung</a>."
+          ],
+          "table": { "head": [], "rows": [] },
+          "links": [
+            { "label": "Firmenkleidung mit Logo ansehen", "href": "https://selini-shirt.de/products/?category=firmenkleidung-mit-logo-bedrucken-und-besticken-in-berlin" }
+          ]
+        },
+        {
+          "id": "fuer-wen",
+          "title": "Wer in Berlin lässt bei Selini DTF drucken?",
+          "paragraphs": [],
+          "widget": "",
+          "listStyle": "bullets",
+          "list": [
+            "<strong>Vereine und Teams:</strong> Vereinslogo, Sponsoren, Namen und Nummern als Transfer, nachbestellbar ab 1 Stück.",
+            "<strong>Bands, Labels und Creator:</strong> Merch-Drops ohne Siebkosten, mehrere Motive auf einem Gang Sheet, gepresst wird nach Bedarf.",
+            "<strong>Gastronomie, Handwerk und Start-ups:</strong> Firmenlogo auf Shirt, Hoodie oder Schürze, fertig veredelt ab 15 Stück.",
+            "<strong>Druckereien und Wiederverkäufer:</strong> B2B-Bundles mit 100, 250 oder 500 Metern, Abruf in mehreren Lieferungen."
+          ],
+          "table": { "head": [], "rows": [] },
+          "links": []
+        },
+        {
+          "id": "ablauf",
+          "title": "So läuft deine DTF-Bestellung in Berlin ab",
+          "paragraphs": [],
+          "widget": "",
+          "listStyle": "steps",
+          "list": [
+            "<strong>Datei anlegen:</strong> PNG oder PDF, {dpi} dpi, transparenter Hintergrund. Mehrere Motive ordnest du auf {rollWidth} cm Breite als Gang Sheet an, siehe <a href=\"/dtf-druckdaten\">DTF-Druckdaten anlegen</a>.",
+            "<strong>Meterware bestellen:</strong> Im Shop die Anzahl Meter wählen und die Druckdatei übermitteln.",
+            "<strong>Kostenloser Datencheck:</strong> Selini-Shirt prüft Auflösung, Transparenz und Linienstärken vor dem Druck.",
+            "<strong>Produktion in Berlin:</strong> 24–48 Stunden nach Zahlungseingang.",
+            "<strong>Abholen oder Versand:</strong> Abholung in Steglitz oder Lieferung in 1–2 Werktagen.",
+            "<strong>Pressen:</strong> 130–150 °C, 7–8 s, Hot Peel, 3–4 s nachpressen."
+          ],
+          "table": { "head": [], "rows": [] },
+          "links": [
+            { "label": "Angebot oder Muster anfragen", "href": "https://selini-shirt.de/kontakt/" }
+          ]
+        }
+      ],
+      "faq": {
+        "_label": "FAQ",
+        "title": "DTF in Berlin: häufige Fragen",
+        "items": [
+          { "question": "Kann ich DTF Transfers in Berlin am selben Tag abholen?", "answer": "Im Standard nicht: Die Transfers werden 24–48 Stunden nach Zahlungseingang produziert. Für dringende Projekte sind laut Selini-Shirt Express-Lieferungen nach Absprache möglich. Ruf dafür am besten unter {phone} an oder schreib per WhatsApp, bevor du bestellst." },
+          { "question": "Wo ist die DTF-Werkstatt von Selini-Shirt?", "answer": "Die Werkstatt liegt in der Klingsorstraße 31-33, 12167 Berlin, im Bezirk Steglitz-Zehlendorf. Geöffnet ist {hours}. Die Route findest du über den Google-Maps-Eintrag von Selini-Shirt." },
+          { "question": "Gibt es eine Mindestmenge für DTF in Berlin?", "answer": "Nein. Die DTF Meterware gibt es ab 1 Stück, also ab einem Meter mit {rollWidth} × 100 cm für {price} € ({priceStand}). Fertig veredelte Firmenshirts mit Logo beginnen bei 15 Stück." },
+          { "question": "Liefert ihr DTF Transfers innerhalb Berlins?", "answer": "Ja, per Versand: Nach der Produktion dauert die Zustellung innerhalb Deutschlands 1–2 Werktage, das gilt für alle Berliner Bezirke. Alternativ holst du die Bestellung selbst in Steglitz ab." },
+          { "question": "Presst Selini-Shirt die Transfers auch auf meine Textilien?", "answer": "Fertig veredelte Textilien bietet Selini-Shirt ab 15 Stück an, zum Beispiel T-Shirts, Hoodies und Poloshirts mit Firmenlogo. Ob mitgebrachte Textilien veredelt werden können, hängt vom Material ab; das klärst du am schnellsten über das Kontaktformular oder telefonisch." },
+          { "question": "Was unterscheidet DTF von DTI?", "answer": "DTI (Direct to Inkjet) ist die Premium-Variante von Selini-Shirt mit einer dünneren, weicheren Transferschicht. Laut Shop gibt es nur drei Maschinen dieser Art in Europa. DTI lohnt sich für hochwertige Merch- und Label-Projekte und wird über das Kontaktformular angefragt." }
+        ]
+      },
+      "cta": {
+        "_label": "Abschluss-Aufruf",
+        "_hints": { "title": "Zeilenumbruch mit <br>" },
+        "eyebrow": "Klingsorstraße 31-33 · Berlin-Steglitz",
+        "title": "Bestellen.<br>Abholen.<br>Pressen.",
+        "text": "DTF Transfer Meterware ab {price} € pro Meter, ab 1 Stück, 24–48 h Produktion in Berlin. Datencheck und Angebot sind kostenlos.",
+        "ctaLabel": "DTF Meterware bestellen",
+        "ctaHref": "https://selini-shirt.de/product/dtf-transfer-meterware-bestellen",
+        "secondaryLabel": "Angebot anfragen",
+        "secondaryHref": "https://selini-shirt.de/kontakt/"
+      }
+    },
+    "dtfTransferPressen": {
+      "_label": "Unterseite: DTF Transfer pressen",
+      "_path": "/dtf-transfer-pressen",
+      "_help": "Anleitung für Suchen wie „DTF pressen Temperatur“, „DTF aufbügeln“, „DTF Hot Peel“. Platzhalter wie auf der Berlin-Seite.",
+      "seo": {
+        "_label": "SEO",
+        "_hints": {
+          "title": "Max. 60 Zeichen, Keyword zuerst",
+          "description": "140–160 Zeichen mit Nutzen und Zahl",
+          "lastmod": "Datum der letzten inhaltlichen Änderung (JJJJ-MM-TT)"
+        },
+        "title": "DTF Transfer pressen: Temperatur, Zeit & Anleitung | Selini",
+        "description": "DTF Transfer richtig pressen: 130–150 °C, 7–8 Sekunden, Hot Peel, 3–4 s nachpressen. Anleitung Schritt für Schritt, Fehler und Lösungen, Pflege für 50+ Wäschen.",
+        "lastmod": "2026-12-02"
+      },
+      "nav": {
+        "_label": "Navigation & Kachel",
+        "label": "DTF pressen",
+        "title": "DTF Transfer pressen",
+        "teaser": "Temperatur, Zeit, Hot Peel, Bügeleisen, Einstellungen je Stoff und die häufigsten Fehler."
+      },
+      "hero": {
+        "_label": "Kopfbereich",
+        "eyebrow": "Anleitung · Richtwerte der Selini-Meterware",
+        "h1Line1": "DTF Transfer",
+        "h1Line2": "pressen.",
+        "lead": "Die DTF Meterware von Selini-Shirt presst du bei 130–150 °C für 7–8 Sekunden mit festem, gleichmäßigem Druck. Danach ziehst du die Folie sofort heiß ab (Hot Peel) und presst ohne Folie noch 3–4 Sekunden nach. Die Werte stammen von der Shop-Produktseite und sind Richtwerte: Teste jede neue Presse und jedes neue Textil zuerst an einem Reststück.",
+        "ctaLabel": "DTF Meterware bestellen",
+        "ctaHref": "https://selini-shirt.de/product/dtf-transfer-meterware-bestellen",
+        "secondaryCtaLabel": "Zu den Pressparametern",
+        "secondaryCtaHref": "#parameter"
+      },
+      "image": { "src": "/images/dtf-hero.webp", "alt": "Farbstarker DTF-Transfer wird nach dem Pressen von einem schwarzen Shirt abgezogen", "width": 1983, "height": 793, "caption": "HOT PEEL · SYMBOLBILD" },
+      "facts": [
+        { "value": "130–150°", "label": "Presstemperatur in °C" },
+        { "value": "7–8 s", "label": "Presszeit, danach 3–4 s nach" },
+        { "value": "Hot Peel", "label": "Folie heiß abziehen" },
+        { "value": "50+", "label": "Wäschen bei richtiger Pflege" }
+      ],
+      "sections": [
+        {
+          "id": "parameter",
+          "title": "Welche Temperatur und Presszeit braucht DTF?",
+          "paragraphs": [
+            "Für die <a href=\"https://selini-shirt.de/product/dtf-transfer-meterware-bestellen\">DTF Transfer Meterware von Selini-Shirt</a> nennt die Produktseite 130–150 °C und 7–8 Sekunden Presszeit, danach Hot Peel und 3–4 Sekunden Nachpressen. Starte in der Mitte bei 140 °C und passe in 5-Grad-Schritten an, wenn sich der Transfer nicht sauber von der Folie löst.",
+            "Der Shop-Ratgeber nennt für andere Transfer-Varianten 150–170 °C, 10–15 Sekunden und Cold Peel. Diese Werte gelten nicht für die Meterware. Verarbeitest du Transfers aus einer anderen Quelle, gilt immer die Angabe des jeweiligen Herstellers."
+          ],
+          "widget": "",
+          "listStyle": "bullets",
+          "list": [],
+          "table": {
+            "head": ["Schritt", "Richtwert", "Warum"],
+            "rows": [
+              ["Vorpressen", "kurz, wenige Sekunden", "entfernt Restfeuchte und Falten"],
+              ["Temperatur", "130–150 °C", "aktiviert den Schmelzkleber"],
+              ["Presszeit", "7–8 Sekunden", "der Kleber verbindet sich mit dem Gewebe"],
+              ["Druck", "fest und gleichmäßig", "der Kleber dringt in die Fasern ein"],
+              ["Abziehen", "Hot Peel: sofort, heiß, zügig", "die Folie löst sich, solange der Kleber warm ist"],
+              ["Nachpressen", "3–4 Sekunden ohne Folie", "verankert den Druck, die Oberfläche wird matter"]
+            ]
+          },
+          "links": []
+        },
+        {
+          "id": "anleitung",
+          "title": "DTF Transfer aufpressen: Schritt für Schritt",
+          "paragraphs": [],
+          "widget": "",
+          "listStyle": "steps",
+          "list": [
+            "<strong>Presse vorheizen</strong> auf 130–150 °C und warten, bis die Temperatur auf der ganzen Platte stabil ist.",
+            "<strong>Textil vorpressen:</strong> Shirt glatt auflegen und kurz vorpressen. Restfeuchte und Falten verschwinden, der Kleber greift gleichmäßig.",
+            "<strong>Transfer positionieren:</strong> Motiv mit der bedruckten Seite auf das Textil, Folienseite nach oben. Bei Gang Sheets die Motive vorher mit etwas Rand ausschneiden. Faustregel für die Brust: Oberkante etwa vier Finger unter dem Kragen.",
+            "<strong>Pressen:</strong> 7–8 Sekunden mit festem, gleichmäßigem Druck.",
+            "<strong>Hot Peel:</strong> Presse öffnen und die Folie sofort flach in einem Zug abziehen. Bleibt Farbe an der Folie, noch einmal kurz pressen und erneut abziehen.",
+            "<strong>Nachpressen:</strong> Backpapier oder Teflonfolie auflegen und 3–4 Sekunden nachpressen. Das macht den Druck matter, weicher und waschbeständiger."
+          ],
+          "table": { "head": [], "rows": [] },
+          "links": [
+            { "label": "DTF Meterware zum Selbstpressen bestellen", "href": "https://selini-shirt.de/product/dtf-transfer-meterware-bestellen" },
+            { "label": "DTF Ratgeber von Selini-Shirt", "href": "https://selini-shirt.de/dtf-ratgeber-und-infos" }
+          ]
+        },
+        {
+          "id": "buegeleisen",
+          "title": "Kann ich DTF mit dem Bügeleisen aufbügeln?",
+          "paragraphs": [
+            "Für ein einzelnes Testshirt geht es, für eine Serie nicht. Ein Bügeleisen erreicht zwar die Temperatur, verteilt Hitze und Druck aber ungleichmäßig, vor allem an den Dampflöchern. Das Ergebnis sind Stellen, an denen der Kleber nicht vollständig aktiviert ist und die sich nach einigen Wäschen lösen.",
+            "Wenn du es trotzdem probierst: Dampf aus, Stufe mit zwei Punkten (etwa 150 °C), harte Unterlage statt Bügelbrett, das Eisen nicht schieben, sondern abschnittsweise mit viel Kraft drücken und länger pressen als mit der Presse. Teste vorher an einem Reststück. Für Vereine, Merch oder Firmenshirts lohnt sich eine Transferpresse oder die <a href=\"/dtf-druck-berlin\">Veredelung bei Selini-Shirt in Berlin</a>."
+          ],
+          "widget": "",
+          "listStyle": "bullets",
+          "list": [],
+          "table": { "head": [], "rows": [] },
+          "links": []
+        },
+        {
+          "id": "stoffe",
+          "title": "Welche Einstellung für welchen Stoff?",
+          "paragraphs": [
+            "DTF haftet auf Baumwolle, Polyester und Mischgewebe, auf hellen wie dunklen Textilien, weil jeder Transfer eine Weißunterlegung hat. Innerhalb von 130–150 °C verschiebst du die Werte je nach Stoff.",
+            "Bei weißem oder hellem Polyester, etwa sublimierten Trikots, kann Farbe aus dem Stoff in den Druck wandern. Dafür gibt es <a href=\"https://selini-shirt.de/blockout\">Blockout-DTF mit Sperrschicht</a>."
+          ],
+          "widget": "",
+          "listStyle": "bullets",
+          "list": [],
+          "table": {
+            "head": ["Textil", "Einstellung", "Achtung"],
+            "rows": [
+              ["Baumwolle (T-Shirt, Tasche)", "oberer Bereich, um 150 °C", "gut vorpressen, Baumwolle hält viel Feuchtigkeit"],
+              ["Polyester, Funktionsstoff", "unterer Bereich, um 130 °C", "Glanzstellen und Pressabdrücke möglich; bei hellem Polyester Farbmigration prüfen"],
+              ["Mischgewebe", "Mitte, um 140 °C", "an einem Reststück testen"],
+              ["Hoodies, dicke Sweats", "Mitte, eher etwas länger", "Nähte und Kordeln mit einem Presskissen ausgleichen"],
+              ["Nylon, beschichtete oder sehr dehnbare Stoffe", "nur nach Test", "Beschichtungen können den Kleber abweisen"]
+            ]
+          },
+          "links": []
+        },
+        {
+          "id": "fehler",
+          "title": "Häufige Fehler beim DTF-Pressen und ihre Lösung",
+          "paragraphs": [
+            "Die meisten Probleme haben dieselbe Ursache: Der Schmelzkleber hat nicht genug Hitze, Zeit oder Druck bekommen. Prüfe darum zuerst die tatsächliche Temperatur der Heizplatte, denn viele Pressen liefern an den Rändern weniger, als das Display anzeigt."
+          ],
+          "widget": "",
+          "listStyle": "bullets",
+          "list": [],
+          "table": {
+            "head": ["Problem", "Wahrscheinliche Ursache", "Lösung"],
+            "rows": [
+              ["Farbe bleibt beim Abziehen an der Folie", "zu kalt, zu kurz oder zu wenig Druck", "erneut kurz pressen und abziehen; Temperatur um 5 °C erhöhen"],
+              ["Ränder lösen sich nach der Wäsche", "Kleber nicht vollständig aktiviert, kein Nachpressen", "Druck erhöhen, Presszeit einhalten, immer 3–4 s nachpressen"],
+              ["Glanz oder Pressabdruck auf dem Stoff", "zu heiß für Polyester", "Temperatur senken, Teflonfolie oder Backpapier verwenden"],
+              ["Druck fühlt sich gummiartig an", "nicht nachgepresst", "3–4 s ohne Folie mit Backpapier nachpressen"],
+              ["Motiv verfärbt sich auf hellem Polyester", "Farbmigration aus dem Stoff", "Blockout-DTF verwenden, Temperatur niedrig halten"],
+              ["Feine Linien fehlen", "Linien unter 0,6 mm in der Datei", "Linienstärke in der Datei erhöhen"]
+            ]
+          },
+          "links": []
+        },
+        {
+          "id": "pflege",
+          "title": "Wie pflege ich DTF-bedruckte Textilien?",
+          "paragraphs": [
+            "Bei richtiger Pflege übersteht ein DTF Transfer laut Selini-Shirt 50 und mehr Waschzyklen. Mehr dazu erklärt die Seite zur <a href=\"https://selini-shirt.de/dtf-haltbarkeit\">DTF-Haltbarkeit</a>."
+          ],
+          "widget": "",
+          "listStyle": "bullets",
+          "list": [
+            "Bei 30–40 °C auf links waschen.",
+            "Kein Trockner, liegend oder hängend trocknen.",
+            "Kein Weichspüler, er greift den Kleber an.",
+            "Nicht direkt über den Druck bügeln, wenn nötig von links.",
+            "Nach dem Pressen etwa 24 Stunden bis zur ersten Wäsche warten."
+          ],
+          "table": { "head": [], "rows": [] },
+          "links": []
+        }
+      ],
+      "faq": {
+        "_label": "FAQ",
+        "title": "DTF pressen: häufige Fragen",
+        "items": [
+          { "question": "Hot Peel oder Cold Peel bei DTF?", "answer": "Die DTF Transfer Meterware von Selini-Shirt ist Hot Peel: Du ziehst die Folie direkt nach dem Pressen heiß ab und presst anschließend 3–4 Sekunden nach. Der Shop-Ratgeber nennt für andere Transfer-Varianten auch Cold Peel mit 150–170 °C und 10–15 Sekunden. Alle Werte sind Richtwerte, die du am Originalstoff testest." },
+          { "question": "Welche Temperatur brauche ich für DTF auf Polyester?", "answer": "Am unteren Ende des Bereichs, also um 130 °C, und mit Teflonfolie oder Backpapier. Polyester reagiert auf zu viel Hitze mit Glanzstellen und Pressabdrücken. Bei hellem oder weißem Polyester kann zusätzlich Farbe aus dem Gewebe in den Druck wandern; dafür gibt es Blockout-DTF." },
+          { "question": "Wie lange muss ich DTF pressen?", "answer": "Für die DTF Meterware von Selini-Shirt 7–8 Sekunden bei 130–150 °C, danach Hot Peel und 3–4 Sekunden Nachpressen. Dicke Hoodies brauchen eher etwas mehr Zeit, dünne Funktionsstoffe eher weniger Temperatur." },
+          { "question": "Warum löst sich mein DTF-Druck nach dem Waschen?", "answer": "Meist war die Kombination aus Temperatur, Zeit und Druck zu schwach, oder das Nachpressen fehlte. Auch Weichspüler, Trockner und zu heiße Wäsche lösen den Kleber. Erhöhe den Druck, halte die Presszeit ein und presse immer 3–4 Sekunden nach." },
+          { "question": "Brauche ich eine Transferpresse für DTF?", "answer": "Für Serien ja. Eine Transferpresse hält Temperatur und Druck auf der ganzen Fläche gleichmäßig, ein Bügeleisen reicht höchstens für ein Testshirt. Ohne eigene Presse lässt du Textilien ab 15 Stück bei Selini-Shirt in Berlin veredeln." }
+        ]
+      },
+      "cta": {
+        "_label": "Abschluss-Aufruf",
+        "_hints": { "title": "Zeilenumbruch mit <br>" },
+        "eyebrow": "Pressfertig aus Berlin",
+        "title": "Heiß<br>abziehen.",
+        "text": "DTF Transfer Meterware ab {price} € pro Meter, Hot Peel, 24–48 h Produktion in Berlin-Steglitz. Fragen zum Pressen beantwortet Selini-Shirt kostenlos.",
+        "ctaLabel": "DTF Meterware bestellen",
+        "ctaHref": "https://selini-shirt.de/product/dtf-transfer-meterware-bestellen",
+        "secondaryLabel": "Frage zum Pressen stellen",
+        "secondaryHref": "https://selini-shirt.de/kontakt/"
+      }
+    },
+    "dtfDruckdaten": {
+      "_label": "Unterseite: DTF Druckdaten",
+      "_path": "/dtf-druckdaten",
+      "_help": "Leitfaden für Suchen wie „DTF Druckdaten“, „DTF Gang Sheet erstellen“, „DTF Datei dpi“. Platzhalter wie auf der Berlin-Seite.",
+      "seo": {
+        "_label": "SEO",
+        "_hints": {
+          "title": "Max. 60 Zeichen, Keyword zuerst",
+          "description": "140–160 Zeichen mit Nutzen und Zahl",
+          "lastmod": "Datum der letzten inhaltlichen Änderung (JJJJ-MM-TT)"
+        },
+        "title": "DTF Druckdaten anlegen: Gang Sheet, {dpi} dpi, PNG | Selini",
+        "description": "DTF Druckdaten richtig anlegen: PNG oder PDF, {dpi} dpi, transparenter Hintergrund, Linien ab 0,6 mm. So füllst du ein Gang Sheet auf {rollWidth} cm, mit Pixeltabelle.",
+        "lastmod": "2026-12-02"
+      },
+      "nav": {
+        "_label": "Navigation & Kachel",
+        "label": "DTF Druckdaten",
+        "title": "DTF Druckdaten anlegen",
+        "teaser": "Dateiformat, Auflösung, Farben, Gang Sheet auf {rollWidth} cm Breite und Checkliste vor der Bestellung."
+      },
+      "hero": {
+        "_label": "Kopfbereich",
+        "eyebrow": "Leitfaden · Datei & Gang Sheet",
+        "h1Line1": "DTF Druckdaten",
+        "h1Line2": "anlegen.",
+        "lead": "Für DTF brauchst du eine PNG- oder PDF-Datei in Endgröße mit {dpi} dpi, transparentem Hintergrund, Schriften in Pfaden und Linien ab 0,6 mm; CMYK wird empfohlen. Mehrere Motive ordnest du als Gang Sheet auf {rollWidth} cm Breite an: Je dichter gepackt, desto günstiger wird jedes Motiv. Den Datencheck vor dem Druck macht Selini-Shirt kostenlos.",
+        "ctaLabel": "DTF Meterware bestellen",
+        "ctaHref": "https://selini-shirt.de/product/dtf-transfer-meterware-bestellen",
+        "secondaryCtaLabel": "Pixeltabelle",
+        "secondaryCtaHref": "#aufloesung"
+      },
+      "image": { "src": "/images/dtf-gangsheet.webp", "alt": "Bedrucktes DTF Gang Sheet mit mehreren Motiven neben einem schwarzen Shirt mit fertigem Transfer", "width": 1400, "height": 1050, "caption": "GANG SHEET + ERGEBNIS · SYMBOLBILD" },
+      "facts": [
+        { "value": "{dpi} dpi", "label": "in Endgröße" },
+        { "value": "PNG/PDF", "label": "mit transparentem Hintergrund" },
+        { "value": "≥ 0,6 mm", "label": "Linien- und Schriftstärke" },
+        { "value": "{rollWidth} cm", "label": "nutzbare Breite pro Meter" }
+      ],
+      "sections": [
+        {
+          "id": "format",
+          "title": "Welches Dateiformat braucht DTF?",
+          "paragraphs": [
+            "PNG oder PDF. Beide Formate speichern Transparenz, und genau die entscheidet bei DTF: Alles, was in der Datei nicht transparent ist, wird gedruckt und mit Weiß unterlegt, auch ein weißer oder heller Hintergrund. JPG kann keine Transparenz und ist darum ungeeignet.",
+            "PNG eignet sich für Fotos, Illustrationen und Verläufe. PDF ist ideal für Vektorgrafiken aus Illustrator, Affinity Designer oder Inkscape. Reduziere vor dem Export alle Ebenen und wandle Schriften in Pfade um, damit keine Fonts fehlen."
+          ],
+          "widget": "",
+          "listStyle": "bullets",
+          "list": [],
+          "table": {
+            "head": ["Format", "Geeignet?", "Wofür"],
+            "rows": [
+              ["PNG (transparent)", "ja", "Fotos, Illustrationen, Verläufe, Gang Sheets"],
+              ["PDF (Vektor)", "ja", "Logos, Schriften, Vektorgrafiken"],
+              ["JPG", "nein", "keine Transparenz, der Hintergrund wird mitgedruckt"],
+              ["Screenshot, Web-Grafik", "nein", "zu geringe Auflösung"]
+            ]
+          },
+          "links": []
+        },
+        {
+          "id": "aufloesung",
+          "title": "Welche Auflösung brauche ich für DTF?",
+          "paragraphs": [
+            "{dpi} dpi in der Größe, in der das Motiv gedruckt wird. Ein Logo, das du mit 72 dpi aus dem Web lädst und hochskalierst, bleibt unscharf, egal wie gut die Druckmaschine ist. Die Tabelle zeigt, wie viele Pixel ein Motiv bei {dpi} dpi mindestens haben sollte."
+          ],
+          "widget": "pixels",
+          "listStyle": "bullets",
+          "list": [],
+          "table": { "head": [], "rows": [] },
+          "links": []
+        },
+        {
+          "id": "farben",
+          "title": "CMYK, RGB und Weiß: Was muss ich bei Farben beachten?",
+          "paragraphs": [],
+          "widget": "",
+          "listStyle": "bullets",
+          "list": [
+            "<strong>CMYK empfohlen:</strong> RGB-Dateien werden konvertiert. Sehr leuchtende RGB-Töne, Neon und Pantone-Sonderfarben lassen sich mit DTF nicht exakt treffen.",
+            "<strong>Weißunterlegung:</strong> Unter jedes Motiv wird Weiß gedruckt, damit die Farben auch auf schwarzen Shirts leuchten. Eine eigene Weißebene brauchst du in der Regel nicht.",
+            "<strong>Weiß im Motiv ist Farbe:</strong> Weiße Flächen werden weiß gedruckt. Soll das Shirt durchscheinen, muss die Fläche transparent sein.",
+            "<strong>Keine Halbtransparenz:</strong> Weiche Schatten, Glow-Effekte und halbtransparente Pixel werden ungleichmäßig unterlegt. Besser sind deckende Farben oder ein Raster.",
+            "<strong>Schwarz auf schwarzem Shirt:</strong> Schwarze Flächen im Motiv werden mitgedruckt und wirken auf dunklen Shirts als Fläche. Soll das Shirt die Farbe liefern, spar die Fläche aus."
+          ],
+          "table": { "head": [], "rows": [] },
+          "links": []
+        },
+        {
+          "id": "gang-sheet",
+          "title": "Gang Sheet anlegen: Wie viele Motive passen auf einen Meter?",
+          "paragraphs": [
+            "Ein Gang Sheet ist eine Druckdatei, auf der du mehrere Motive über die volle Breite anordnest. Bezahlt wird die Länge, nicht die Zahl der Motive. Ein Meter hat {rollWidth} × 100 cm, also {rollArea} m² Fläche.",
+            "Lass zwischen den Motiven etwa 5–10 mm Abstand, damit du sie sauber ausschneiden kannst. Motive dürfen gedreht werden; nutze erst die Breite aus, dann die Länge. Spiegeln musst du nichts: Lege jedes Motiv so an, wie es später auf dem Textil zu lesen ist. Die Tabelle rechnet mit 5 mm Abstand und dem Meterpreis von {price} €."
+          ],
+          "widget": "gangsheet",
+          "listStyle": "bullets",
+          "list": [],
+          "table": { "head": [], "rows": [] },
+          "links": [
+            { "label": "Druckvorlagen und Datenvorgaben von Selini-Shirt", "href": "https://selini-shirt.de/druckvorlagen/" }
+          ]
+        },
+        {
+          "id": "programme",
+          "title": "Mit welchem Programm erstelle ich DTF-Druckdaten?",
+          "paragraphs": [],
+          "widget": "",
+          "listStyle": "bullets",
+          "list": [
+            "<strong>Adobe Photoshop:</strong> Dokument in Endgröße mit {dpi} dpi anlegen, Hintergrundebene löschen, als PNG exportieren.",
+            "<strong>Adobe Illustrator oder Affinity Designer:</strong> Schriften in Pfade umwandeln, als PDF oder als PNG mit transparentem Hintergrund exportieren.",
+            "<strong>Inkscape und GIMP:</strong> kostenlos; Inkscape für Vektoren (PDF- oder PNG-Export), GIMP für Pixelgrafiken mit Alphakanal.",
+            "<strong>Canva:</strong> PNG mit transparentem Hintergrund (in Canva eine Pro-Funktion) in der größten Exportgröße herunterladen und die Pixelmaße mit der Tabelle oben prüfen."
+          ],
+          "table": { "head": [], "rows": [] },
+          "links": []
+        },
+        {
+          "id": "checkliste",
+          "title": "Checkliste vor dem Bestellen",
+          "paragraphs": [],
+          "widget": "",
+          "listStyle": "bullets",
+          "list": [
+            "PNG oder PDF, kein JPG und kein Screenshot.",
+            "{dpi} dpi in Endgröße, Pixelmaße mit der Tabelle geprüft.",
+            "Hintergrund transparent, keine halbtransparenten Schatten.",
+            "Schriften in Pfade umgewandelt, Ebenen reduziert.",
+            "Linien und Schriften mindestens 0,6 mm stark.",
+            "Motive auf höchstens {rollWidth} cm Breite angeordnet, 5–10 mm Abstand.",
+            "Nicht gespiegelt, lesbar wie auf dem Textil."
+          ],
+          "table": { "head": [], "rows": [] },
+          "links": [
+            { "label": "DTF Transfer Meterware 56 cm bestellen", "href": "https://selini-shirt.de/product/dtf-transfer-meterware-bestellen" },
+            { "label": "Datei vorab prüfen lassen", "href": "https://selini-shirt.de/kontakt/" }
+          ]
+        }
+      ],
+      "faq": {
+        "_label": "FAQ",
+        "title": "DTF-Druckdaten: häufige Fragen",
+        "items": [
+          { "question": "Kann ich eine JPG-Datei für DTF verwenden?", "answer": "Nur, wenn das Motiv einen rechteckigen, vollflächigen Hintergrund haben soll. JPG speichert keine Transparenz, deshalb wird der komplette Bildbereich gedruckt und mit Weiß unterlegt. Für freigestellte Motive brauchst du PNG oder PDF." },
+          { "question": "Muss ich das Motiv für DTF spiegeln?", "answer": "Nein. Lege jedes Motiv so an, wie es später auf dem Textil gelesen wird. Das Spiegeln für den Druck auf die Folie übernimmt die Produktion." },
+          { "question": "Was kostet der Datencheck bei Selini-Shirt?", "answer": "Nichts. Selini-Shirt prüft Auflösung, Transparenz und Linienstärken vor dem Druck kostenlos und meldet sich, wenn etwas nicht passt." },
+          { "question": "Wie groß darf ein DTF-Motiv sein?", "answer": "Die Meterware ist {rollWidth} cm breit, ein Motiv darf also bis zu {rollWidth} cm breit sein; in der Länge bietet ein Meter 100 cm. Für größere oder längere Motive frag vorab über das Kontaktformular an." },
+          { "question": "Wie fein dürfen Schrift und Linien sein?", "answer": "Linien sollten mindestens 0,6 mm stark sein, sonst können sie beim Pudern oder Abziehen wegbrechen. Bei Schrift heißt das: lieber eine kräftige Schrift wählen und sehr feine Serifen meiden." }
+        ]
+      },
+      "cta": {
+        "_label": "Abschluss-Aufruf",
+        "_hints": { "title": "Zeilenumbruch mit <br>" },
+        "eyebrow": "Datencheck kostenlos",
+        "title": "Datei<br>fertig?",
+        "text": "Bestell die DTF Meterware ab {price} € pro Meter. Selini-Shirt prüft deine Datei kostenlos und produziert in 24–48 h in Berlin.",
+        "ctaLabel": "DTF Meterware bestellen",
+        "ctaHref": "https://selini-shirt.de/product/dtf-transfer-meterware-bestellen",
+        "secondaryLabel": "Druckvorlagen ansehen",
+        "secondaryHref": "https://selini-shirt.de/druckvorlagen/"
+      }
+    },
+    "dtfVsSiebdruck": {
+      "_label": "Unterseite: DTF oder Siebdruck",
+      "_path": "/dtf-vs-siebdruck",
+      "_help": "Vergleich für Suchen wie „DTF oder Siebdruck“, „DTF vs Siebdruck Kosten“, „DTF oder Flex“. Platzhalter wie auf der Berlin-Seite.",
+      "seo": {
+        "_label": "SEO",
+        "_hints": {
+          "title": "Max. 60 Zeichen, Keyword zuerst",
+          "description": "140–160 Zeichen mit Nutzen und Zahl",
+          "lastmod": "Datum der letzten inhaltlichen Änderung (JJJJ-MM-TT)"
+        },
+        "title": "DTF oder Siebdruck? Kosten & Vergleich | Selini Berlin",
+        "description": "DTF oder Siebdruck: Ab welcher Menge lohnt sich was? Kosten, Stoffe, Motive und Haltbarkeit im Vergleich, dazu Flex, Sublimation und DTI. Preise aus Berlin.",
+        "lastmod": "2026-12-02"
+      },
+      "nav": {
+        "_label": "Navigation & Kachel",
+        "label": "DTF oder Siebdruck",
+        "title": "DTF oder Siebdruck?",
+        "teaser": "Mindestmengen, Kosten pro Logo, Stoffe, Haptik und wann Flex, Sublimation oder DTI besser passen."
+      },
+      "hero": {
+        "_label": "Kopfbereich",
+        "eyebrow": "Verfahren im Vergleich",
+        "h1Line1": "DTF oder",
+        "h1Line2": "Siebdruck?",
+        "lead": "DTF lohnt sich für kleine bis mittlere Mengen, bunte und fotorealistische Motive und gemischte Aufträge, denn es gibt keine Siebkosten und keine Mindestmenge. Siebdruck wird günstiger, sobald die Auflage groß und das Motiv ein- bis dreifarbig ist; bei Selini-Shirt beginnt er bei 10 Stück. Sublimation passt nur auf helles Polyester, Flex für Namen und Nummern.",
+        "ctaLabel": "DTF Meterware bestellen",
+        "ctaHref": "https://selini-shirt.de/product/dtf-transfer-meterware-bestellen",
+        "secondaryCtaLabel": "Siebdruck bei Selini-Shirt",
+        "secondaryCtaHref": "https://selini-shirt.de/siebdruck/"
+      },
+      "image": { "src": "/images/dtf-production.webp", "alt": "Rollendrucker produziert eine farbige DTF-Transferfolie in einer professionellen Druckwerkstatt", "width": 1672, "height": 941, "caption": "DTF-PRODUKTION · SYMBOLBILD" },
+      "facts": [
+        { "value": "ab 1", "label": "Stück mit DTF" },
+        { "value": "ab 10", "label": "Stück im Siebdruck" },
+        { "value": "ca. 50", "label": "Stück: ab hier lohnt Siebdruck oft" },
+        { "value": "{logoPrice} €", "label": "rechnerisch je Brustlogo 10 × 10 cm (DTF)" }
+      ],
+      "sections": [
+        {
+          "id": "unterschied",
+          "title": "DTF oder Siebdruck: Was ist der Unterschied?",
+          "paragraphs": [
+            "Beim <strong>Siebdruck</strong> wird jede Farbe durch ein eigenes Sieb auf das Textil oder einen Transfer gedruckt. Jedes Sieb muss vorbereitet werden, deshalb kostet der Einstieg mehr, der einzelne Druck bei hoher Auflage aber wenig. Beim <strong>DTF-Druck</strong> (Direct to Film) druckt ein Digitaldrucker das Motiv in CMYK plus Weiß auf eine Folie, die mit Schmelzkleber-Pulver versehen und dann aufgepresst wird. Es gibt keine Siebe, darum ist jedes Motiv ab dem ersten Stück wirtschaftlich.",
+            "Faustregel: Viele Farben, Verläufe, wechselnde Motive oder kleine Mengen sprechen für DTF. Ein bis drei Farben, ein Motiv und mehrere hundert Shirts sprechen für Siebdruck."
+          ],
+          "widget": "",
+          "listStyle": "bullets",
+          "list": [],
+          "table": { "head": [], "rows": [] },
+          "links": []
+        },
+        {
+          "id": "vergleich",
+          "title": "DTF, Siebdruck, Sublimation und Flex im Vergleich",
+          "paragraphs": [],
+          "widget": "",
+          "listStyle": "bullets",
+          "list": [],
+          "table": {
+            "head": ["", "DTF", "Siebdruck", "Sublimation", "Flex / Flock"],
+            "rows": [
+              ["Mindestmenge", "ab 1 Stück", "ab 10 Stück", "ab 1 Stück", "Einzelstücke, Namen, Nummern"],
+              ["Lohnt sich bei", "1 bis ca. 50 Stück, gemischten Motiven", "ab ca. 50 Stück mit gleichem Motiv", "Trikots und Laufshirts aus Polyester", "Namen, Nummern, einfachen Schriftzügen"],
+              ["Farben", "unbegrenzt, Fotos und Verläufe", "je Farbe ein Sieb, Sonder- und Neonfarben möglich", "unbegrenzt, Fotos", "eine Farbe je Folie"],
+              ["Stoffe", "Baumwolle, Polyester, Mischgewebe, hell und dunkel", "Baumwolle, Mischgewebe, viele Textilarten", "nur helles Polyester", "Baumwolle, Polyester, Mischgewebe"],
+              ["Haptik", "dünne, flexible Schicht", "je nach Farbauftrag dünn bis kräftig", "nicht fühlbar, Farbe im Gewebe", "glatt (Flex) oder samtig (Flock)"],
+              ["Haltbarkeit", "50+ Wäschen laut Selini-Shirt", "sehr hoch", "sehr hoch, wäscht nicht aus", "hoch bei richtiger Pflege"],
+              ["Kosten", "ab {price} € pro Meter, keine Siebkosten", "Siebkosten je Farbe, günstiger Stückpreis bei Masse", "auf Anfrage", "auf Anfrage"]
+            ]
+          },
+          "links": [
+            { "label": "Sublimation bei Selini-Shirt", "href": "https://selini-shirt.de/sublimation/" },
+            { "label": "Flex- und Flockdruck", "href": "https://selini-shirt.de/flex-und-flockfoliendruck/" }
+          ]
+        },
+        {
+          "id": "kosten",
+          "title": "Was kostet ein Logo mit DTF?",
+          "paragraphs": [
+            "Ein Brustlogo mit 10 × 10 cm passt 45-mal auf einen Meter DTF: 5 nebeneinander, 9 untereinander, je 5 mm Abstand. Bei {price} € pro Meter sind das rechnerisch rund {logoPrice} € pro Logo, in der 500-Meter-Staffel ({lowestTierPrice} €/m) rund {logoPriceLowest} € ({priceStand}).",
+            "Fertig veredelt, also mit Textil und Druck, kostet ein <a href=\"https://selini-shirt.de/product/t-shirts-firmenlogo-bedrucken-besticken-berlin\">T-Shirt mit Firmenlogo</a> bei Selini-Shirt 7,00 € pro Stück bei 15–19 Stück, 5,25 € ab 50 Stück, 4,90 € ab 100 Stück und 3,50 € ab 1000 Stück (Stand {priceUpdated}, Preis laut Shop). Gedruckt wird je nach Motiv per DTF oder Siebdruck-Transfer."
+          ],
+          "widget": "tiers",
+          "listStyle": "bullets",
+          "list": [],
+          "table": { "head": [], "rows": [] },
+          "links": []
+        },
+        {
+          "id": "ab-wann-siebdruck",
+          "title": "Ab welcher Menge lohnt sich Siebdruck?",
+          "paragraphs": [
+            "Siebdruck ist bei Selini-Shirt ab 10 Stück möglich, wirtschaftlich wird er meist ab etwa 50 Stück mit identischem Motiv. Je weniger Farben das Motiv hat, desto früher kippt die Rechnung zugunsten des Siebdrucks, weil jede Farbe ein eigenes Sieb braucht.",
+            "Für große Auflagen gibt es Siebdruck auch als Transfer: <a href=\"https://selini-shirt.de/plastisol-transfer/\">Plastisol-Transfers</a> werden wie DTF aufgepresst und sind laut Shop ab 5,25 € erhältlich. Ob DTF oder Siebdruck günstiger ist, rechnet Selini-Shirt im <a href=\"https://selini-shirt.de/kontakt/\">kostenlosen Angebot</a> durch."
+          ],
+          "widget": "",
+          "listStyle": "bullets",
+          "list": [
+            "<strong>DTF, wenn:</strong> unter 50 Stück, mehr als drei Farben, Fotos oder Verläufe, unterschiedliche Motive oder Namen in einem Auftrag.",
+            "<strong>Siebdruck, wenn:</strong> ab etwa 50 Stück, gleiches Motiv, ein bis drei Farben, Neon- oder Sonderfarben.",
+            "<strong>Beides kombiniert, wenn:</strong> die Vorderseite in großer Auflage im Siebdruck entsteht und Namen oder wechselnde Motive per DTF dazukommen."
+          ],
+          "table": { "head": [], "rows": [] },
+          "links": [
+            { "label": "Siebdruck bei Selini-Shirt", "href": "https://selini-shirt.de/siebdruck/" }
+          ]
+        },
+        {
+          "id": "alternativen",
+          "title": "Und Flex, Sublimation, DTI oder Stick?",
+          "paragraphs": [],
+          "widget": "",
+          "listStyle": "bullets",
+          "list": [
+            "<strong>Flex und Flock:</strong> geplottete Folie in einer Farbe, ideal für Namen, Nummern und einfache Schriftzüge. Für mehrfarbige Logos mit Details ist DTF genauer.",
+            "<strong>Sublimation:</strong> Die Farbe geht ins Gewebe, nichts ist fühlbar, auch vollflächig bis in die Naht. Funktioniert nur auf hellem Polyester, typisch für Trikots und Laufshirts.",
+            "<strong>DTI (Direct to Inkjet):</strong> die Premium-Variante von Selini-Shirt mit dünnerer, weicherer Transferschicht für hochwertige Merch- und Label-Projekte, auf Anfrage.",
+            "<strong>Stick:</strong> für Poloshirts, Caps und Workwear, wenn das Logo hochwertig und besonders langlebig wirken soll, siehe <a href=\"https://selini-shirt.de/direkteinstickung/\">Direkteinstickung</a>."
+          ],
+          "table": { "head": [], "rows": [] },
+          "links": [
+            { "label": "Alle Druckverfahren bei Selini-Shirt", "href": "https://selini-shirt.de/druckdienstleistungen/" }
+          ]
+        }
+      ],
+      "faq": {
+        "_label": "FAQ",
+        "title": "DTF oder Siebdruck: häufige Fragen",
+        "items": [
+          { "question": "Ist DTF so haltbar wie Siebdruck?", "answer": "Bei richtiger Pflege übersteht DTF laut Selini-Shirt 50 und mehr Wäschen. Siebdruck gilt als noch robuster, vor allem bei sehr häufig gewaschener Arbeitskleidung. Für Merch, Vereins- und Eventshirts reicht DTF in der Regel aus." },
+          { "question": "Was ist günstiger, DTF oder Siebdruck?", "answer": "Bei kleinen Mengen und vielen Farben DTF, weil keine Siebkosten anfallen. Bei großen Auflagen mit wenigen Farben Siebdruck, weil der einzelne Druck dann sehr wenig kostet. Die Grenze liegt meist bei etwa 50 Stück mit identischem Motiv." },
+          { "question": "Kann man DTF auf dunkle Shirts drucken?", "answer": "Ja. Jeder DTF Transfer hat eine Weißunterlegung, deshalb leuchten die Farben auch auf schwarzen und dunklen Textilien. Sublimation funktioniert dagegen nur auf hellem Polyester." },
+          { "question": "Fühlt sich DTF auf dem Shirt an?", "answer": "Leicht: DTF ist eine dünne, flexible Schicht auf dem Gewebe, nach dem Nachpressen wird sie matter und weicher. Wer möglichst wenig spüren will, fragt nach DTI, der dünneren Premium-Variante von Selini-Shirt." },
+          { "question": "Welches Verfahren eignet sich für Vereinstrikots?", "answer": "Für Polyester-Trikots mit vollflächigem Design Sublimation, für Vereinslogos, Sponsoren, Namen und Nummern auf vorhandenen Trikots DTF oder Flex. Bei weißem oder hellem Polyester ist Blockout-DTF sinnvoll, damit keine Farbe aus dem Stoff in den Druck wandert." }
+        ]
+      },
+      "cta": {
+        "_label": "Abschluss-Aufruf",
+        "_hints": { "title": "Zeilenumbruch mit <br>" },
+        "eyebrow": "Kostenloses Angebot",
+        "title": "Rechnen<br>statt raten.",
+        "text": "Schick Motiv, Menge und Textil an Selini-Shirt: Du bekommst eine Empfehlung für DTF oder Siebdruck mit Preis, kostenlos und in der Regel innerhalb von 24 Stunden.",
+        "ctaLabel": "Angebot anfragen",
+        "ctaHref": "https://selini-shirt.de/kontakt/",
+        "secondaryLabel": "DTF Meterware bestellen",
+        "secondaryHref": "https://selini-shirt.de/product/dtf-transfer-meterware-bestellen"
       }
     },
     "notFound": {
